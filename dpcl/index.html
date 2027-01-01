@@ -1,500 +1,361 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DPCL 使用教程 · DST</title>
-<meta name="description" content="DST Plain Craft Launcher（DPCL）使用教程：安装准备、离线功能拓展、存档编辑、地图预览、收藏夹、联机、汉化工具、界面主题与在线功能。">
-<meta name="theme-color" content="#f6f7f9">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../css/doc.css">
-<script>
-  (function () {
-    var t = localStorage.getItem('dst-theme');
-    if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', t);
-  })();
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DPCL 1.3.3 使用教程 · DST</title>
+  <meta name="description" content="DPCL 图文教程：从安装 Minecraft、整合包和 Mod 开始，介绍机械动力蓝图、GTNH、存档编辑、收藏夹、联机、游戏悬浮窗和云端时长恢复。">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/doc.css">
+  <link rel="stylesheet" href="guide.css">
+  <script>
+    let theme;
+    try { theme = localStorage.getItem('dst-theme'); } catch {}
+    document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#content">跳到正文</a>
-
 <header class="nav" data-nav>
   <div class="wrap">
-    <a class="brand" href="../index.html">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 8h14M12 8v10M5 12h14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-      </span>
-      <span class="brand-name">DST</span>
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 8h14M12 8v10M5 12h14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+      DST
     </a>
-    <nav class="nav-links" aria-label="导航">
-      <a href="../dpcl113/index.html">1.1.3 更新</a>
-      <a href="../bot/index.html">BOT 文档</a>
-      <a href="../index.html" class="nav-cta">返回首页</a>
+    <nav class="nav-links" aria-label="站点导航">
+      <a href="../bot/">BOT 文档</a>
+      <a href="https://github.com/xiaoqiezi-china/pcl-for-dst">GitHub</a>
+      <a class="nav-cta" href="https://github.com/xiaoqiezi-china/pcl-for-dst/releases/latest">下载 DPCL</a>
     </nav>
-    <button class="theme-btn" type="button" data-theme-toggle aria-label="切换主题" aria-pressed="false">
-      <span class="theme-icon" data-theme-icon></span>
-    </button>
+    <button class="theme-btn" type="button" data-theme-toggle aria-label="切换深浅主题" aria-pressed="false"><span data-theme-icon></span></button>
   </div>
 </header>
 <div class="read-bar" aria-hidden="true"><i data-read-progress></i></div>
-
-<main id="content" class="doc-wrap">
-  <div class="wrap doc-layout">
-
-    <aside class="doc-toc" aria-label="目录">
-      <p class="toc-title">目录</p>
-      <nav class="toc-list">
-        <a href="#intro" data-toc-link><span class="n">01</span>写在前面</a>
-        <a href="#prepare" data-toc-link><span class="n">02</span>开始使用前</a>
-        <a href="#offline" data-toc-link class="toc-parent"><span class="n">03</span>离线功能拓展</a>
-        <a href="#world" class="toc-sub" data-toc-link><span class="n">03a</span>存档管理</a>
-        <a href="#map" class="toc-sub" data-toc-link><span class="n">03b</span>地图预览</a>
-        <a href="#favorites" data-toc-link><span class="n">04</span>收藏夹</a>
-        <a href="#multiplayer" data-toc-link><span class="n">05</span>联机</a>
-        <a href="#toolbox" data-toc-link><span class="n">06</span>百宝箱</a>
-        <a href="#hanhua" data-toc-link><span class="n">07</span>汉化工具</a>
-        <a href="#ui" data-toc-link><span class="n">08</span>界面与主题</a>
-        <a href="#online" data-toc-link class="toc-parent"><span class="n">09</span>在线功能</a>
-        <a href="#bind" class="toc-sub" data-toc-link><span class="n">09a</span>绑定 QQ</a>
-        <a href="#misc" data-toc-link><span class="n">10</span>其他与致谢</a>
+<main class="wrap doc-layout">
+  <aside class="doc-toc" aria-label="教程目录">
+    <div class="tools">
+      <button id="toc-toggle" hidden type="button" aria-controls="chapters" aria-expanded="false">目录</button>
+      <label class="search" hidden>
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 5 5"/></svg>
+        <input id="query" type="search" aria-label="搜索整篇教程" placeholder="搜教程，如 末影箱" autocomplete="off">
+      </label>
+    </div>
+    <nav id="chapters" class="toc-list" aria-label="章节">
+      <a href="#intro"><span class="n">01</span>关于 DPCL</a>
+      <a href="#prepare"><span class="n">02</span>安装、登录与更新</a>
+      <a href="#download"><span class="n">03</span>社区资源下载</a>
+      <a href="#blueprint" class="toc-sub">机械动力蓝图</a>
+      <a href="#offline"><span class="n">04</span>版本管理</a>
+      <a href="#world"><span class="n">05</span>存档管理</a>
+      <a href="#map" class="toc-sub">地图预览</a>
+      <a href="#favorites"><span class="n">06</span>收藏夹</a>
+      <a href="#my"><span class="n">07</span>我的、统计与衣柜</a>
+      <a href="#gtnh"><span class="n">08</span>GTNH</a>
+      <a href="#multiplayer"><span class="n">09</span>联机</a>
+      <a href="#toolbox"><span class="n">10</span>百宝箱</a>
+      <a href="#overlay" class="toc-sub">游戏悬浮窗</a>
+      <a href="#hanhua"><span class="n">11</span>汉化工具</a>
+      <a href="#ui"><span class="n">12</span>界面与主题</a>
+      <a href="#online"><span class="n">13</span>机器人与群消息</a>
+      <a href="#bind" class="toc-sub">绑定 QQ</a>
+      <a href="#dst-mode" class="toc-sub">QQ 登录游戏</a>
+      <a href="#sync"><span class="n">14</span>云同步与数据恢复</a>
+      <a href="#faq"><span class="n">15</span>常见问题</a>
+      <a href="#misc"><span class="n">16</span>开发杂谈与鸣谢</a>
+    </nav>
+    <div id="matches" hidden>
+      <p role="status"></p>
+      <nav aria-label="搜索结果"></nav>
+    </div>
+  </aside>
+  <article id="content" class="doc-main doc-body">
+    <header class="doc-hero">
+      <div class="eyebrow">正式版 1.3.3 <span>·</span> <time datetime="2027-01-01">2027 年 1 月 1 日更新</time></div>
+      <h1>DPCL 使用教程</h1>
+      <p class="sub">第一次用，从<a href="#prepare">安装游戏</a>开始。已经在用的，可以直接看新版下载页。以前要点进详情才能装的 Mod，现在点列表右边的按钮就行。</p>
+      <nav class="shortcuts" aria-label="常用操作">
+        <a href="#download">装 Mod</a><a href="#gtnh">导入 GTNH</a><a href="#inventory">改物品栏</a><a href="#multiplayer">和朋友联机</a><a href="#sync">找回时长</a>
       </nav>
-    </aside>
-
-    <div class="doc-main">
-      <header class="doc-hero" id="top">
-        <p class="eyebrow" data-reveal>使用教程 · v1.0.9</p>
-        <h1 data-reveal>DPCL · Plain Craft Launcher</h1>
-        <p class="sub" data-reveal>
-          基于 PCL 开源版二次开发的 Minecraft 启动器。这份教程按「打开它、用熟它」的顺序组织，
-          每一节都可以单独阅读，也可以从头到尾走一遍。
-        </p>
-        <div class="doc-tags" data-reveal>
-          <span>Minecraft 启动器</span>
-          <span>PCL 开源版衍生</span>
-          <span>离线可用</span>
-          <span>内置汉化工作台</span>
+    </header>
+    <section id="intro">
+      <h2>关于 DPCL</h2>
+      <p>DPCL 全名 DST Plain Craft Launcher，最早是给公益服做的定制启动器，用来看服务器列表、下游戏。后来陆续加了存档编辑、收藏夹、衣柜和一些玩整合包时用得上的小工具。</p>
+      <p>它是 <a href="https://github.com/Meloong-Git/PCL">PCL</a> 的第三方修改版。DPCL 1.3.3 合入了 PCL 2.100.0.0 的更新，两边的版本号各算各的。用 DPCL 下载游戏和安装整合包，不要求之前登录过正版账号。进服务器要用哪种账号，仍然看服务器的要求。</p>
+    </section>
+    <section id="prepare">
+      <h2>安装、登录与更新</h2>
+      <p>在 <a href="https://github.com/xiaoqiezi-china/pcl-for-dst/releases/latest">GitHub 正式版</a>的 Assets 里下载 <code>DST.Plain.Craft.Launcher.exe</code>。下面两个 Source code 是源码，不用下。把 exe 放到一个方便找、能写入文件的目录再运行。Windows 需要 .NET Framework 4.8。</p>
+      <h3 id="first-game">电脑里已经有游戏了？</h3>
+      <p>点「版本选择 → 添加已有文件夹」。选能看到 <code>versions</code> 的那一级，通常叫 <code>.minecraft</code>。如果点进去已经是一串版本名，就退回上一级。</p>
+      <p>还没有游戏的话，去「下载 → 原版游戏」选 MC 版本。准备玩整合包的，直接去「下载 → 整合包」安装，不必再单独装一遍原版。手头已有整合包压缩文件，点右上角的「导入压缩包」，不用先解压。</p>
+      <h3 id="login">账号与 API</h3>
+      <p>在启动页选登录方式，选好游戏版本后点「启动游戏」。用微软账号的选「正版」，使用 DST-Mode 的服务器看<a href="#dst-mode">QQ 登录</a>。只想玩本地存档，不需要先去绑定机器人。</p>
+      <p>「设置 → 其他 → 账号与 API」里的微软 ClientId 和 CurseForge Key 可以先留空。1.3.3 正式版有内置默认值。你手填的值优先，其次是机器人预设同步的值，最后才用内置值。这里不填微软账号密码。</p>
+      <h3 id="updates">怎么更新启动器</h3>
+      <p>手动检查在「设置 → 机器人 → 启动器更新」，不需要绑定 QQ。更新来源是 GitHub。想接收预览版，在「设置 → 其他 → 启动器」里把「仅正式版」改成「尝鲜预览版」。改回来只会影响以后的检查，不会把当前版本降回去。</p>
+    </section>
+    <section id="download">
+      <h2>社区资源下载</h2>
+      <p>假设你有两个 1.21.1 的整合包，只想给其中一个装小地图。先看搜索框下的<strong>目标</strong>是不是那个整合包。旁边的「1.21.1」「Fabric」只管筛选，改了它们并不会换安装目录。</p>
+      <figure>
+        <a href="assets/mods.png"><img src="assets/mods.png" width="1520" height="882" alt="Mod 列表示例，顶部目标是生存 1.21.1，四条结果右侧分别为安装、更新、已安装和已禁用"></a>
+        <figcaption>点名字看详情，点星星收藏，点最右边的按钮操作文件。图中项目名和数量是示例。</figcaption>
+      </figure>
+      <p>输入名字，停一下就会搜索，也可以按回车。MC 版本、加载器和标签都能多选。同一栏选 Forge 和 Fabric，支持其中一种就会列出来。想去掉某一栏的限制，点旁边的 ×。</p>
+      <dl class="actions">
+        <dt>安装</dt><dd>有合适的文件时会直接安装。需要你选版本或确认前置时，先看一眼清单再确认。</dd>
+        <dt>更新</dt><dd>有新版本可用。点开后可以核对准备换成的文件，不必为了更新先删旧版。</dd>
+        <dt>已安装</dt><dd>点它打开「更改版本」。可以换回旧版，也可以点底部的「卸载」。确认后只把对应的 Mod 文件移到回收站，配置和其他 Mod 都保留。卸载前置前先看看还有谁要用它。</dd>
+        <dt>已禁用</dt><dd>点它可以重新启用，不用再下一份。</dd>
+      </dl>
+      <p>没有选目标时，右边显示「下载」，由你选保存位置。数据包也要另存，记得放进要玩的那个存档的 <code>datapacks</code> 文件夹。</p>
+      <h3 id="blueprint">机械动力蓝图</h3>
+      <p>「下载 → 蓝图」用的是 <a href="https://www.creativemechanicserver.com/tree/">CMS 蓝图站</a>。可以搜作者、名称，也可以直接挑「刷铁机」「树场」之类的分类。分类和排序一次各选一项。</p>
+      <figure>
+        <a href="assets/blueprint.png"><img src="assets/blueprint.png" width="1520" height="746" loading="lazy" alt="蓝图列表示例，目标为 Create 1.20.1，筛选 Forge 和刷铁机"></a>
+        <figcaption>示例：给 Create 1.20.1 找一台刷铁机。右上角的箭头可以打开原站。</figcaption>
+      </figure>
+      <p>选好目标后点「安装」，蓝图会放进这个版本实际使用的 <code>schematics</code> 文件夹。一个帖子附了好几个文件时，先选要装的那个。想自己挑保存位置，可以点进详情，再点文件名。</p>
+      <p>点封面看大图。附件旁有眼睛图标时，可以打开网页预览。能下载不代表能原样搭出来，特别是用了附属模组的机器，先看看作者写的说明和兼容版本。</p>
+    </section>
+    <section id="offline">
+      <h2>版本管理</h2>
+      <p>先在启动页选中要改的版本，再点「版本设置」。同一台电脑装了好几个整合包的话，养成先看一眼「概览」顶部版本名的习惯，会少找很多次文件。</p>
+      <ul>
+        <li><strong>Mod 管理：</strong>查文件、启用、禁用和检查更新。排查崩溃时可以先禁用最近加的 Mod，不用上来就删。</li>
+        <li><strong>资源包管理：</strong>右键点资源包进详情。「材质」里左键点贴图看原图；「语言」里可以按语言代码或命名空间查找、导出文件。想看有没有简体中文，搜 <code>zh_cn</code>。</li>
+        <li><strong>光影包管理：</strong>查看已装的光影包，修改能识别的设置项。实际画面还是得进游戏看。</li>
+        <li><strong>截图管理：</strong>找这个版本拍的截图。找不到时先确认当时进的是哪个版本。</li>
+      </ul>
+      <h3 id="pack-version">换整合包版本</h3>
+      <p>点「整合包版本 → 检查更新」。从启动器安装、能识别来源的包，会列出可用的版本。找不到来源时，用「选择更新包」指定下载好的整合包文件。</p>
+      <p class="caution"><strong>换版本前先备份。</strong>退出游戏，把存档和自己改过的配置另存一份。整合包更新可能换掉 Mod 和配置，老存档能不能在新版本里正常打开，启动器没法替你判断。</p>
+    </section>
+    <section id="world">
+      <h2>存档管理</h2>
+      <p>在「版本设置 → 存档管理」里<strong>右键点存档</strong>，就能看到世界设置、数据包、区域文件和玩家数据。只想改一个世界的设置，别去动整个整合包的配置。</p>
+      <figure class="pair">
+        <a href="../assets/shots/vset-worlds.webp"><img src="../assets/shots/vset-worlds.webp" width="1028" height="573" loading="lazy" alt="存档管理中的存档列表"></a>
+        <a href="../assets/shots/world-detail.webp"><img src="../assets/shots/world-detail.webp" width="1028" height="573" loading="lazy" alt="右键进入存档详情，左侧是各项编辑入口"></a>
+        <figcaption>从存档列表进入世界设置。这里和下面的地图、联机、主题图沿用旧版截图，按钮位置可能略有不同。</figcaption>
+      </figure>
+      <h3 id="inventory">玩家数据、物品栏和末影箱</h3>
+      <p>改之前先退出这个世界，复制一份完整的存档文件夹。游戏开着的时候改，退出游戏时有可能又把数据写回去了。</p>
+      <p>比如人物血量出了问题，进「玩家数据」找到自己的记录，先看生命值。要改背包里的东西，切到「物品栏」；末影箱是另一页。普通编辑能处理的内容，不必去翻原始 NBT。</p>
+      <figure class="pair">
+        <a href="../assets/shots/world-playerdata.webp"><img src="../assets/shots/world-playerdata.webp" width="1028" height="573" loading="lazy" alt="存档里的玩家记录及 UUID"></a>
+        <a href="../assets/shots/player-nbt.webp"><img src="../assets/shots/player-nbt.webp" width="1028" height="573" loading="lazy" alt="玩家属性、物品栏、末影箱与原始 NBT 标签"></a>
+        <figcaption>换过账号或登录方式的，先核对玩家记录。名字一样，UUID 不一定一样。</figcaption>
+      </figure>
+      <p>1.3.3 也能读 GTNH 这类老版本存档的玩家数据。玩的是服务器的话，背包和末影箱通常保存在服务端，改自己电脑上的单人存档不会影响服务器。</p>
+      <h3 id="map">地图预览</h3>
+      <p>在地图管理里选维度，填中心坐标和范围。第一次建议只画家附近的一小块，确认位置对了再扩大。滚轮缩放，按住左键拖动，右键框选要补渲染的区域。鼠标移到地图上能看坐标和方块信息。</p>
+      <figure>
+        <a href="../assets/shots/world-map.webp"><img src="../assets/shots/world-map.webp" width="1028" height="573" loading="lazy" alt="世界地图俯视图，右上角显示鼠标所在方块的信息"></a>
+        <figcaption>预览读的是存档里已经生成的区块。没有探索过的地方，放大范围也不会自动生成地形。</figcaption>
+      </figure>
+    </section>
+    <section id="favorites">
+      <h2>收藏夹</h2>
+      <p>每次开新档都要装同样几个辅助 Mod？在下载页点星星，把它们收进「下载 → 收藏夹」。选好 Mod 分类，点「创建分组」，再把选中的几项「移动到」这个组。比如把小地图、合成表查询和背包整理放在「生存常用」里。</p>
+      <figure>
+        <a href="assets/favorites.png"><img src="assets/favorites.png" width="1484" height="462" loading="lazy" alt="收藏夹搜索、分享、导入、全选、安装到版本和创建分组按钮，下方为七个资源分类"></a>
+        <figcaption>分组建在当前分类下。想找收藏过的蓝图，先点最右边的「蓝图」。</figcaption>
+      </figure>
+      <p><strong>自己装：</strong>在启动页选好目标版本，回来左键勾选要装的几项，点「安装到版本」。这里右键才是看详情。装 Mod 时要等一会儿，启动器会检查版本、加载器和前置。看完清单再确认。也可以从「版本设置 → 收藏夹」进来。</p>
+      <p><strong>发给朋友：</strong>选中几项再点「分享收藏」。一项都没选就点，会分享当前分类里所有可分享的项目。对方点「导入分享码」粘贴即可。分享码只记录资源平台和项目 ID，不包含你电脑上的文件，也不锁定具体版本。</p>
+      <p>蓝图能收藏、安装，但 1.3.3 的分享码不包含蓝图。要发给朋友，进蓝图详情点「转到 CMS 蓝图站」，把帖子链接发过去。自己换电脑则可以用<a href="#sync">云同步</a>。</p>
+    </section>
+    <section id="my">
+      <h2>我的、统计与衣柜</h2>
+      <p>从「设置 → 我的」进去，左边可以切换「账号」「统计」「衣柜」。从启动页头像也能进统计页。</p>
+      <p>「统计」里有总游戏时长和各版本的记录。右上角是云同步状态。换了电脑发现时长少了一截，先看看这里，别急着点上传。</p>
+      <figure>
+        <a href="assets/statistics.png"><img src="assets/statistics.png" width="1392" height="316" loading="lazy" alt="统计页总游戏时长卡片的右上角显示数据保护，点击查看详情"></a>
+        <figcaption>示例：云端时长比本机多，自动上传暂时停了。<a href="#sync">如何决定保留哪一份？</a></figcaption>
+      </figure>
+      <p>在「衣柜」里点「导入皮肤」选一张本地图片，或者点「从正版导入」输入玩家名。预览时按住鼠标拖动可以转身，滚轮可以缩放。导入只是存进衣柜，要换到自己的正版账号上，先在启动页登录，再点「应用到正版账号」。</p>
+    </section>
+    <section id="gtnh">
+      <h2>GTNH</h2>
+      <p>装 GT New Horizons 可以直接导入官方的客户端整合包。比如 <code>GT_New_Horizons_2.9.3_Java_17-26.zip</code>，去「下载 → 整合包 → 导入压缩包」选这个 zip 就行。DPCL 会识别包里的启动组件，官方的 MMC / Prism 格式也不用手动转成 CurseForge 包。</p>
+      <h3 id="gtnh-tag">之前装好的版本，怎么让它进统计？</h3>
+      <p>选好版本，进「版本设置 → 概览」。在最上面这张卡片的<strong>版本名</strong>上点右键，选「添加 GTNH 标识」。如果菜单显示「移除 GTNH 标识」，说明已经标过了。</p>
+      <figure>
+        <a href="assets/gtnh.png" class="marked"><img src="assets/gtnh.png" width="1392" height="196" loading="lazy" alt="概览顶部卡片，右键点左侧的 GT New Horizons 2.9.3 版本标题"></a>
+        <figcaption>右键点框里的标题。右边的时长和下面的「个性化」都不是这个入口。</figcaption>
+      </figure>
+      <p>这个操作会改版本 JSON 里的 <code>dpclGtnhProfile</code>。给别的整合包打上标识，启动器也会尝试读它的任务书，但不会把它变成 GTNH。标错了，在原处移除就好。</p>
+      <figure>
+        <a href="assets/gtnh-stats.png"><img src="assets/gtnh-stats.png" width="1392" height="428" loading="lazy" alt="我的 GTNH 页示例：总时长、启动次数、最近一次和第一次启动时间"></a>
+        <figcaption>「我的 → GTNH」单独汇总时长，往下还有最高任务进度。图中时长和启动次数为示例。</figcaption>
+      </figure>
+      <p>看任务书时按版本、存档、玩家逐层展开。只会扫描带标识的版本，读不出任务进度的存档可能不会列出来。看到「没有存档」，先去「存档管理」确认文件还在不在。移除标识会停止对这个版本的 GTNH 统计，已经激活的 GTNH 标签仍可能保留。</p>
+    </section>
+    <section id="multiplayer">
+      <h2>联机</h2>
+      <p>两边先装好相同的游戏版本。玩整合包的话，也核对一下包的版本号。第一次用联机功能要下载 EasyTier。</p>
+      <ol>
+        <li><strong>房主</strong>进单人世界，按 Esc，选择「对局域网开放」。记下游戏在聊天栏里显示的端口号。</li>
+        <li>回 DPCL 的「联机」页，点「创建房间」，填刚才那个端口。建好后把邀请码发给朋友。</li>
+        <li><strong>朋友</strong>点「加入房间」，粘贴邀请码。显示已加入后，到游戏的「多人游戏」列表最下方找房间。使用离线登录时不要手动输入 IP。</li>
+      </ol>
+      <figure class="pair">
+        <a href="../assets/shots/multiplayer.webp"><img src="../assets/shots/multiplayer.webp" width="1028" height="573" loading="lazy" alt="联机页的创建房间和加入房间入口"></a>
+        <a href="../assets/shots/mp-node.webp"><img src="../assets/shots/mp-node.webp" width="1028" height="573" loading="lazy" alt="联机设置里的节点选择和自定义节点地址"></a>
+        <figcaption>邀请码里带了房主选用的节点。遇到陌生节点的确认提示，先跟房主核对地址。</figcaption>
+      </figure>
+      <p class="caution"><strong>不用关闭防火墙。</strong>EasyTier 创建虚拟网卡、添加防火墙规则需要管理员权限。看到权限不足的标签，可以点它授权，启动器会重新启动。建议开游戏前就处理好。仍然连不上时，检查系统是否允许 EasyTier 和游戏联网，再确认房主有没有重新开放世界、换了端口。</p>
+    </section>
+    <section id="toolbox">
+      <h2>百宝箱</h2>
+      <p>入口在「更多 → 百宝箱」。音乐播放器、下载器、内存优化、汉化工具和游戏悬浮窗都在这里。需要外部程序的工具，第一次点开会提示安装。</p>
+      <h3 id="overlay">游戏悬浮窗</h3>
+      <div class="beside">
+        <figure>
+          <a href="assets/follow.png"><img src="assets/follow.png" width="692" height="412" loading="lazy" alt="游戏悬浮窗开关、当游戏启动时、跟随游戏，以及右上角设置和右下角帮助按钮"></a>
+        </figure>
+        <div>
+          <p>打开开关后桌面上没东西？看看第一个下拉框。默认选的是「当游戏启动时」，想在桌面上先调好位置，改成「始终显示」。</p>
+          <p>第二个下拉框管位置。「自由移动」可以拖到桌面上任意地方；「跟随游戏」会跟着游戏窗口走，拖动时改的是相对位置，也支持多开。</p>
         </div>
-      </header>
-
-      <!-- 01 -->
-      <section class="doc-section" id="intro">
-        <div class="doc-section-head"><span class="doc-num">01</span><h2>写在前面</h2></div>
-        <div class="doc-body">
-          <p>
-            DPCL 是基于 PCL 2 在下载风波后开源的 2.99 版本二次开发而来。主体完全由 AI 开发，
-            不保证代码质量，但已尽量不过度修改 PCL 原本的交互逻辑，以维持稳定。
-          </p>
-          <p>
-            它并不是一个正式发布的商业产品，更接近「开源的<strong>学习作品</strong> + 服务器上<strong>勉强够用</strong>的工具」。
-            这决定了它的性格：功能很多，细节偶尔毛糙，但真的能帮你把 Minecraft 玩得更顺手一点。
-          </p>
-          <div class="note accent">
-            <div class="note-inner">
-              <p class="note-title">关于名字</p>
-              <p>
-                PCL 使用自定义开源协议，要求保留赞助渠道与 PCL 名称。DPCL 在第一个正式版时已经确定了名字，
-                因此没有加前缀，但保留了更多的赞助与开发者信息。如果确有版权需要，欢迎通过 issue 或其它方式通知我们。
-              </p>
-            </div>
-          </div>
-          <div class="note">
-            <div class="note-inner">
-              <p class="note-title">DST 是什么</p>
-              <p>DST 是围绕 DST Bot V2 的软件生态。DPCL 最早是在 PCL 出事时为公益服开发的定制启动器，用于查看服务器列表并保证能正常下载，后来在不断的小想法里完善成了正式启动器。</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 02 -->
-      <section class="doc-section" id="prepare">
-        <div class="doc-section-head"><span class="doc-num">02</span><h2>开始使用前</h2></div>
-        <div class="doc-body">
-          <div class="note warn">
-            <div class="note-inner">
-              <p class="note-title">第一步：ClientID 与 CurseForge Key</p>
-              <p>
-                DPCL 的发布版<strong>不内置</strong> ClientID 与 CurseForge Key。ClientID 是微软应用 ID，决定能否登录正版账号；
-                CurseForge Key 用于搜索模组。想完全脱离云端使用，需要自行在设置里填写这两项。
-              </p>
-            </div>
-          </div>
-          <div class="shot">
-            <button class="shot-btn" type="button" data-zoom data-alt="设置 · 账号与 API">
-              <img src="../assets/shots/settings-api.webp" alt="DPCL 设置页中的下载、账号与 API 选项" loading="lazy" width="1028" height="663">
-            </button>
-            <p class="caption"><b>设置 → 其他</b>：下载源、网络协议，以及「账号与 API」里的微软 ClientID 与 CurseForge Key。</p>
-          </div>
-          <p>普通用户不需要手动填写。只要在下面的位置选择一次<strong>机器人预设群</strong>，就会自动同步 ClientID 与 CurseForge Key 到本地。</p>
-          <div class="shot">
-            <button class="shot-btn" type="button" data-zoom data-alt="机器人预设">
-              <img src="../assets/shots/settings-bot.webp" alt="DPCL 设置页中的 QQ 群与服务器预设" loading="lazy" width="1028" height="663">
-            </button>
-            <p class="caption"><b>设置 → 机器人</b>：选择一个群作为启动器使用的群，即可同步预设。</p>
-          </div>
-          <p>也欢迎加入我们的服务器。如果哪天服务器没了，可以去找 trop。</p>
-        </div>
-      </section>
-
-      <!-- 03 -->
-      <section class="doc-section" id="offline">
-        <div class="doc-section-head"><span class="doc-num">03</span><h2>离线功能拓展</h2></div>
-        <div class="doc-body">
-          <p>DPCL 为版本设置补上了存档、资源包、光影包、截图管理与收藏夹。这不是简单的文件列表，其中大部分都具备不俗的编辑能力。</p>
-          <div class="shot">
-            <button class="shot-btn" type="button" data-zoom data-alt="版本设置 · 存档管理">
-              <img src="../assets/shots/vset-worlds.webp" alt="版本设置中的存档管理列表" loading="lazy" width="1028" height="573">
-            </button>
-            <p class="caption">版本设置 → 存档管理：支持全部 / 有图标 / 无图标筛选，右键存档即可进入编辑页。</p>
-          </div>
-
-          <h3 id="world" class="sub-head">存档管理<span class="doc-num">03a</span></h3>
-          <p>存档管理是 DPCL 最强大的功能之一。它提供直接读取存档数据的能力，能帮玩家解决一些致命 BUG，也方便地图开发者做高级开发。</p>
-          <p>当前提供五项能力：<strong>世界设置、数据包、区域文件、玩家数据、地图管理</strong>。</p>
-          <div class="shot">
-            <button class="shot-btn" type="button" data-zoom data-alt="存档详情 · 世界设置">
-              <img src="../assets/shots/world-detail.webp" alt="存档详情页的世界设置" loading="lazy" width="1028" height="573">
-            </button>
-            <p class="caption">世界设置：读取并编辑 <b>level.dat</b>，常见键都提供了便捷的编辑方式。</p>
-          </div>
-          <div class="shot">
-            <button class="shot-btn" type="button" data-zoom data-alt="存档详情 · 数据包">
-              <img src="../assets/shots/world-datapack.webp" alt="存档的数据包管理" loading="lazy" width="1028" height="573">
-            </button>
-            <p class="caption">数据包：类似模组管理的管理页（制作较早，未完全遵循 PCL 设计，但可正常使用）。</p>
-          </div>
-          <div class="shot-grid">
-            <div class="shot">
-              <button class="shot-btn" type="button" data-zoom data-alt="存档详情 · 玩家数据">
-                <img src="../assets/shots/world-playerdata.webp" alt="存档的玩家数据列表" loading="lazy" width="1028" height="573">
-              </button>
-            </div>
-            <div class="shot">
-              <button class="shot-btn" type="button" data-zoom data-alt="存档详情 · 原始 NBT">
-                <img src="../assets/shots/player-nbt.webp" alt="玩家 NBT 编辑界面" loading="lazy" width="1028" height="573">
-              </button>
-            </div>
-          </div>
-          <p class="caption" style="margin-top:-4px">玩家数据：可编辑玩家 NBT，提供物品栏、末影箱的易用编辑，也可直接编辑原始 NBT。整合包有大量自定义 NBT 时尤其实用。</p>
-          <p>通过对玩家数据的编辑，可以解决<strong>生命值 NaN</strong> 之类的问题。区域文件功能目前能力较弱，未来计划加入直接的方块编辑。</p>
-
-          <h3 id="map" class="sub-head">地图预览<span class="doc-num">03b</span></h3>
-          <p>这是 DPCL 较重磅的功能：直接读取地图文件，在游戏外渲染世界地图。适合分享或记录自己的世界，而且不受游戏内地图的预览范围限制。</p>
-          <div class="shot">
-            <button class="shot-btn" type="button" data-zoom data-alt="渲染世界地图">
-              <img src="../assets/shots/world-mapdialog.webp" alt="渲染世界地图的设置对话框" loading="lazy" width="1028" height="573">
-            </button>
-            <p class="caption">渲染设置：选择维度与范围，读取区块数据后画出俯视图。</p>
-          </div>
-          <div class="shot">
-            <button class="shot-btn" type="button" data-zoom data-alt="地图预览结果">
-              <img src="../assets/shots/world-map.webp" alt="渲染后的世界地图俯视图" loading="lazy" width="1028" height="573">
-            </button>
-            <p class="caption">渲染结果：鼠标悬停可查看坐标与方块信息。</p>
-          </div>
-          <div class="note">
-            <div class="note-inner">
-              <p class="note-title">坦率地说</p>
-              <p>虽然不想承认，但这更像是一个「不实用的有趣功能」：较大范围渲染会极度耗时。已知 BUG 仍有两处：水体渲染异常，以及右键补渲染异常（错误地使用了旧渲染引擎，在没有高度数据时无法正确补充渲染）。</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 04 -->
-      <section class="doc-section" id="favorites">
-        <div class="doc-section-head"><span class="doc-num">04</span><h2>收藏夹</h2></div>
-        <div class="doc-body">
-          <p>方便玩家快速安装喜爱的辅助模组，也方便整合包作者快速安装必备模组。不局限于模组，大部分资源都能被收藏，还能与朋友分享。</p>
-          <div class="shot">
-            <button class="shot-btn" type="button" data-zoom data-alt="收藏夹">
-              <img src="../assets/shots/favorites.webp" alt="DPCL 收藏夹页面" loading="lazy" width="1228" height="661">
-            </button>
-            <p class="caption">收藏夹：包含收藏资源信息，支持分享收藏、导入分享码、全选与安装到版本。在资源管理页里，小五角星就是收藏按钮。</p>
-          </div>
-          <p>选择想要的模组即可快速安装到当前版本，会自动挑选合适的版本；安装功能会智能解析去重并获取前置，所以会有一些时间损耗，但值得。</p>
-          <div class="mini-grid">
-            <div class="mini"><h5>分享不是上传</h5><p>分享会把收藏数据编码成分享码，而不是上传数据。分享码 + 微信也是不错的同步方案。</p></div>
-            <div class="mini"><h5>云同步</h5><p>支持云同步，但依赖 dstbot 的云服务，并需要绑定 QQ 账号后才能使用。</p></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 05 -->
-      <section class="doc-section" id="multiplayer">
-        <div class="doc-section-head"><span class="doc-num">05</span><h2>联机</h2></div>
-        <div class="doc-body">
-          <p>DPCL 把 PCL 开源版中隐藏的联机能力重新启用并加以优化。技术上沿用 easytier 组网方案；由于无法维护联机服务器，只内置两个公益节点（需要通过 GitHub 仓库同步预设）。</p>
-          <div class="note warn">
-            <div class="note-inner">
-              <p class="note-title">必须关闭防火墙</p>
-              <p>否则会出现连接错误。</p>
-            </div>
-          </div>
-          <div class="shot">
-            <button class="shot-btn" type="button" data-zoom data-alt="联机">
-              <img src="../assets/shots/multiplayer.webp" alt="DPCL 联机页面" loading="lazy" width="1028" height="573">
-            </button>
-            <p class="caption">联机页：可以创建或加入房间。</p>
-          </div>
-          <div class="shot">
-            <button class="shot-btn" type="button" data-zoom data-alt="联机节点">
-              <img src="../assets/shots/mp-node.webp" alt="联机节点选择" loading="lazy" width="1028" height="573">
-            </button>
-            <p class="caption">节点：从预设节点中选择延迟较低的，也可以填写自己知道的节点 IP。</p>
-          </div>
-          <p>传统 PCL 方案会维护节点列表，让加入者知道正确的 IP。DPCL 则把节点 IP 直接编码进邀请码里，于是邀请码更长、也存在一定风险，但使用起来更轻松。加入未知节点的房间时，DPCL 会提醒安全风险；easytier 的加密连接可以尽量保证信息安全。</p>
-        </div>
-      </section>
-
-      <!-- 06 -->
-      <section class="doc-section" id="toolbox">
-        <div class="doc-section-head"><span class="doc-num">06</span><h2>百宝箱</h2></div>
-        <div class="doc-body">
-          <p>PCL 开源版并不包含百宝箱，所以我们重新制作了一些有趣的功能放在这里。</p>
-          <div class="shot">
-            <button class="shot-btn" type="button" data-zoom data-alt="百宝箱">
-              <img src="../assets/shots/toolbox.webp" alt="DPCL 百宝箱页面" loading="lazy" width="1028" height="573">
-            </button>
-          </div>
-          <div class="mini-grid">
-            <div class="mini"><h5>音乐播放器</h5><p>内置音乐播放，取代个性化里的简单音乐能力。可在设置中登录网易云音乐获取在线音乐，暂不支持歌词。</p></div>
-            <div class="mini"><h5>下载器</h5><p>调用 PCL 的多线程下载工具，与 PCL 百宝箱中的那个是一样的东西。</p></div>
-            <div class="mini"><h5>内存优化</h5><p>与 PCL 同理，把内存压入虚拟内存（硬盘）。效果不如 PCL，可能是 PCL 采用了更激进的数值。</p></div>
-          </div>
-          <div class="shot">
-            <button class="shot-btn" type="button" data-zoom data-alt="音乐播放器设置">
-              <img src="../assets/shots/music.webp" alt="音乐播放器设置页" loading="lazy" width="1028" height="865">
-            </button>
-            <p class="caption">音乐播放器：登录网易云音乐后可同步歌单，也能搜索歌曲与歌单。</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 07 -->
-      <section class="doc-section" id="hanhua">
-        <div class="doc-section-head"><span class="doc-num">07</span><h2>汉化工具</h2></div>
-        <div class="doc-body">
-          <p>汉化工具并不属于 DPCL，而是另一个开源项目 <strong>DST i18n platform</strong>。DPCL 提供了一键安装与启动的能力，在版本设置里可以快速开启此版本的汉化工作台。</p>
-          <div class="shot">
-            <button class="shot-btn" type="button" data-zoom data-alt="版本设置 · 创建汉化">
-              <img src="../assets/shots/vset-modpack-hanhua.webp" alt="版本设置中的创建汉化入口" loading="lazy" width="1028" height="662">
-            </button>
-            <p class="caption">版本设置 → 快捷方式：点击「创建汉化」即可进入汉化工作台。</p>
-          </div>
-          <p>它能为整合包快速制作本地化（LLM 或机器翻译）。第一次使用需要先下载那个副程序。</p>
-          <div class="steps">
-            <div class="step"><div class="step-idx"><b>1</b></div><div class="step-body">
-              <h4>选择整合包目录</h4>
-              <p>软件会自动解析工作目录，并扫描需要汉化的模组、KubeJS 与 FTB Quests。</p>
-            </div></div>
-            <div class="step"><div class="step-idx"><b>2</b></div><div class="step-body">
-              <h4>设置 LLM 地址</h4>
-              <p>在设置中编辑好 LLM 地址后，就可以让 LLM 自动汉化了。</p>
-            </div></div>
-            <div class="step"><div class="step-idx"><b>3</b></div><div class="step-body">
-              <h4>审校并导出</h4>
-              <p>LLM 会询问一些模组中的专业名词，让汉化更精良（该功能可以关闭）。完成后导出 <b>zh_cn.json</b>，或直接生成资源包。</p>
-            </div></div>
-          </div>
-          <div class="shot-grid">
-            <div class="shot">
-              <button class="shot-btn" type="button" data-zoom data-alt="汉化工作台 · 模组扫描">
-                <img src="../assets/shots/hanhua-scan.webp" alt="汉化工作台的模组扫描列表" loading="lazy" width="1400" height="950">
-              </button>
-            </div>
-            <div class="shot">
-              <button class="shot-btn" type="button" data-zoom data-alt="汉化工作台 · 翻译">
-                <img src="../assets/shots/hanhua-translate.webp" alt="汉化工作台的翻译界面" loading="lazy" width="1400" height="950">
-              </button>
-            </div>
-          </div>
-          <p class="caption" style="margin-top:-6px">左：自动找到需要汉化的模组、KubeJS、FTB Quests，并标注是否缺少 zh_cn。右：LLM 翻译后可逐条审校。</p>
-          <p>提示词中已经提醒 LLM 避开非本地化键值对的编辑。</p>
-        </div>
-      </section>
-
-      <!-- 08 -->
-      <section class="doc-section" id="ui">
-        <div class="doc-section-head"><span class="doc-num">08</span><h2>界面与主题</h2></div>
-        <div class="doc-body">
-          <p>DPCL 改善了 PCL 的主题界面，提供两套 UI 方案：<strong>PCL（classic）</strong> 与 <strong>PCL Indra</strong>。第一次打开时可以选择一套默认布局。</p>
-          <ul>
-            <li>PCL 经典版开放了所有主题；「自定义主题」有一些问题，暂时不准备修复。</li>
-            <li>定制主题允许用户完全设置各个主题色。</li>
-            <li>除默认主题外，还有「高对比度」（黄/黑，强制深色）与深色模式。</li>
-          </ul>
-          <div class="shot-grid">
-            <div class="shot">
-              <button class="shot-btn" type="button" data-zoom data-alt="主题 · 浅色">
-                <img src="../assets/shots/theme-light.webp" alt="PCL 经典浅色主题" loading="lazy" width="1028" height="662">
-              </button>
-            </div>
-            <div class="shot">
-              <button class="shot-btn" type="button" data-zoom data-alt="主题 · 深色">
-                <img src="../assets/shots/theme-dark.webp" alt="PCL 经典深色模式" loading="lazy" width="1028" height="662">
-              </button>
-            </div>
-          </div>
-          <p class="caption" style="margin-top:-6px">左：经典浅色。右：深色模式。作者个人最喜欢经典浅色 + 玄素黑，深色下的橡木棕也不错。</p>
-          <div class="shot">
-            <button class="shot-btn" type="button" data-zoom data-alt="PCL Indra">
-              <img src="../assets/shots/theme-indra.webp" alt="PCL Indra 界面" loading="lazy" width="1028" height="663">
-            </button>
-            <p class="caption">PCL Indra：另一套完整的界面布局。</p>
-          </div>
-          <p>个性化包可以快捷导入导出，把背景图、自带音乐、主页文件与主题设置打包成一个 <b>.dclart</b> 文件，换机或分享给别人时一键还原。这个功能有不少 BUG，只能说「能用」。</p>
-        </div>
-      </section>
-
-      <!-- 09 -->
-      <section class="doc-section" id="online">
-        <div class="doc-section-head"><span class="doc-num">09</span><h2>在线功能</h2></div>
-        <div class="doc-body">
-          <p>联网后，DPCL 可以展示 DST 生态服务器的服务器列表与公告，并同步群消息（需要绑定 QQ）。其中最重要的是 <strong>DST-Mode 登入能力</strong>。</p>
-          <div class="shot">
-            <button class="shot-btn" type="button" data-zoom data-alt="启动页">
-              <img src="../assets/shots/launch-main.webp" alt="DPCL 启动主界面" loading="lazy" width="1028" height="663">
-            </button>
-            <p class="caption">启动页：左侧账号区，右侧服务器状态与群公告。</p>
-          </div>
-
-          <h3 id="bind" class="sub-head">绑定 QQ<span class="doc-num">09a</span></h3>
-          <div class="steps">
-            <div class="step"><div class="step-idx"><b>1</b></div><div class="step-body">
-              <h4>输入要绑定的 QQ 号</h4>
-              <p>在机器人面板点击「绑定 QQ」，填入你的 QQ 号。</p>
-            </div></div>
-            <div class="step"><div class="step-idx"><b>2</b></div><div class="step-body">
-              <h4>在群里回复 OK</h4>
-              <p>发起后机器人会在群里 @你 并发送确认消息，<strong>5 分钟内回复 OK</strong> 即完成绑定。</p>
-            </div></div>
-            <div class="step"><div class="step-idx"><b>3</b></div><div class="step-body">
-              <h4>开始使用在线能力</h4>
-              <p>完成绑定后，消息查看、收藏夹同步等在线功能即可使用。</p>
-            </div></div>
-          </div>
-          <div class="shot">
-            <button class="shot-btn" type="button" data-zoom data-alt="绑定 QQ">
-              <img src="../assets/shots/qq-bind.webp" alt="绑定 QQ 对话框" loading="lazy" width="1028" height="663">
-            </button>
-            <p class="caption">绑定对话框：输入要绑定的 QQ 号。</p>
-          </div>
-
-          <h3 class="sub-head">DST 登入<span class="doc-num">09b</span></h3>
-          <p>此部分推荐服主查看。登入能力由 DST-Mode 提供，类似皮肤站，同时兼容正版登入。服务器启动时携带 <b>-javaagent</b> 参数，并在指定目录安装好代理模组，即可接受正版与 QQ 登入的玩家。</p>
-          <div class="steps">
-            <div class="step"><div class="step-idx"><b>1</b></div><div class="step-body"><h4>登录 QQ</h4><p>在启动页的 QQ 账号区点击「登录」，会提示输入游戏内使用的名字（3–16 位，只能包含字母、数字、下划线）。</p></div></div>
-            <div class="step"><div class="step-idx"><b>2</b></div><div class="step-body"><h4>检查正版重名</h4><p>登入时会检查是否与正版用户同名（由 DST Bot 负责检测）。</p></div></div>
-            <div class="step"><div class="step-idx"><b>3</b></div><div class="step-body"><h4>启动游戏</h4><p>启动器会自动携带 JVM 参数。使用 QQ 登入的玩家可以进入使用 DST-Mode 的服务器，正版玩家也能正常加入。</p></div></div>
-          </div>
-          <div class="shot-grid">
-            <div class="shot">
-              <button class="shot-btn" type="button" data-zoom data-alt="QQ 登录">
-                <img src="../assets/shots/qq-login.webp" alt="QQ 登录对话框" loading="lazy" width="1028" height="663">
-              </button>
-            </div>
-            <div class="shot">
-              <button class="shot-btn" type="button" data-zoom data-alt="皮肤绑定">
-                <img src="../assets/shots/skin-bind.webp" alt="皮肤绑定提示" loading="lazy" width="318" height="318">
-              </button>
-            </div>
-          </div>
-          <p class="caption" style="margin-top:-6px">左：QQ 登录时设置游戏内名称。右：登录后可在 QQ 里发 <b>/dst skin</b> 绑定皮肤。</p>
-          <div class="note">
-            <div class="note-inner">
-              <p class="note-title">皮肤显示说明</p>
-              <p>正版玩家无法看到 QQ 玩家的皮肤（即使安装模组）；QQ 玩家可以看到正版玩家的皮肤。</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 10 -->
-      <section class="doc-section" id="misc">
-        <div class="doc-section-head"><span class="doc-num">10</span><h2>结语与其他</h2></div>
-        <div class="doc-body">
-          <div class="mini-grid">
-            <div class="mini"><h5>自定义服务器</h5><p>添加自定义服务器，查看它们的连接信息。</p></div>
-            <div class="mini"><h5>检查更新</h5><p>点一下版本号即可检查更新（From Trop）。</p></div>
-            <div class="mini"><h5>群消息图片设为背景</h5><p>快捷保存 QQ 消息中的图片作为启动器背景。</p></div>
-            <div class="mini"><h5>启动选项</h5><p>启动游戏时可自动安装汉化材质包与通用拼音搜索。</p></div>
-            <div class="mini"><h5>协议设置</h5><p>修改默认网络协议，解决部分资源下载过慢。</p></div>
-            <div class="mini"><h5>下载配置</h5><p>下载源、版本列表源、线程数、速度限制、目标文件夹等都在设置中。</p></div>
-          </div>
-
-          <p>在 DPCL 的制作中，我们无数次遇到智能体自行从头设计已有功能。例如存档管理中的数据包管理。无论模型好坏，智能体在许愿式编程中的工程管理能力非常堪忧。其目的在于完成而不是如何完成。但这一问题可以通过预设的提示词规范好。</p>
-          <p>这是个人在此次开发中总结的部分经验，这在之前已经被提出过多次。也感谢以前的开发者提前踩雷，确保了软件在前期就没有造成过度修改。</p>
-          <div class="code">
-            <div class="code-head"><span>Agent Prompt · 经验总结</span><button class="copy" type="button" data-copy>复制</button></div>
-<pre>1. 遇到常规做法报错时，禁止从头编写相关能力或用字节码、汇编等方式手动调整二进制文件，应先与使用者报告
+      </div>
+      <p>点右上角的齿轮，选要显示的内容。「游戏时长」跟着游戏计时；「纯计时器」自己走，<strong>单击计时标签就会清零并重新开始</strong>。要拿它计时的话，挪位置时注意别点到。</p>
+      <figure>
+        <a href="assets/overlay.png"><img src="assets/overlay.png" width="1392" height="926" loading="lazy" alt="纯计时器的毫秒格式和系统监控里的 CPU、GPU、物理内存、网络 IO 四个开关"></a>
+        <figcaption>监控看的是整台电脑的占用，不单是 Minecraft。网络 IO 里 ↑ 是上传，↓ 是下载。</figcaption>
+      </figure>
+      <p>滚轮可以调整体大小。如果字的大小合适，只是底色太宽，到悬浮窗设置的「个性化」里调横向缩放。上下留白用纵向缩放调。</p>
+      <h3 id="task">创建下载任务</h3>
+      <p>给下载器的是文件直链。比如要下 GitHub 上的程序，复制 Assets 里那个 exe 的链接，别把整个发布页的网址贴进来。网页也可能显示「可连接」，但下回来的是网页。</p>
+      <figure>
+        <a href="assets/task.png"><img src="assets/task.png" width="1284" height="848" loading="lazy" alt="创建下载任务面板，依次填写下载链接、保存目录和文件名，下方可展开高级设置"></a>
+        <figcaption>核对文件保存位置和文件名，再点「创建任务」。高级设置里可以单独填请求头、限速（KB/s）和线程数。</figcaption>
+      </figure>
+      <p>限速和线程数留空就跟随全局设置。请求头一行一个，格式是 <code>名称: 值</code>。不清楚网站需不需要就先留空，别把带登录信息的请求头贴进群里。</p>
+      <h3 id="music">音乐播放器和内存优化</h3>
+      <p>本地音乐放在 <code>PCL\Musics</code>，也可以在播放器设置里搜索网易云歌曲。歌单里有些歌播不出来，可以点「检测」看看哪些还能拿到播放地址。按住歌曲拖动就能调整顺序。</p>
+      <p>「优化内存」会尝试回收进程占用的物理内存，不会改变 Java 的内存上限。下面列出的高占用程序可以手动结束，记得先保存文件，尤其别把正在跑的游戏关了。</p>
+    </section>
+    <section id="hanhua">
+      <h2>汉化工具</h2>
+      <p>这是单独的 <a href="https://github.com/xiaoqiezi-china/DST-i18nPlatform">DST MC I18n Tool</a>。第一次在「更多 → 百宝箱 → 汉化工具」里下载。之后想汉化哪个包，就选中那个版本，从「版本设置 → 概览 → 快捷方式」点「创建汉化」，工作目录会自动带过去。</p>
+      <p>扫描后先看它找到了哪些 Mod、KubeJS 脚本和 FTB Quests 任务。选一小部分试译，检查物品名、占位符和换行，再决定要不要整包翻译。使用在线翻译服务时，选中的文本会交给对应服务处理。</p>
+      <figure class="pair">
+        <a href="../assets/shots/hanhua-scan.webp"><img src="../assets/shots/hanhua-scan.webp" width="1400" height="950" loading="lazy" alt="汉化工具扫描到的 Mod 和任务列表"></a>
+        <a href="../assets/shots/hanhua-translate.webp"><img src="../assets/shots/hanhua-translate.webp" width="1400" height="950" loading="lazy" alt="汉化工作台中对照原文审校中文翻译"></a>
+        <figcaption>汉化工具的扫描和审校界面。导出资源包后，记得进游戏启用。</figcaption>
+      </figure>
+    </section>
+    <section id="ui">
+      <h2>界面与主题</h2>
+      <p>「设置 → 个性化 → 外观」有两种布局。选「DPCL」是熟悉的顶部导航，能调深浅、主题色和高对比度。选「DPCL Indra」是左侧导航，有自己的一套深色配色，不跟着原版的主题色切换。</p>
+      <figure class="pair">
+        <a href="../assets/shots/theme-light.webp"><img src="../assets/shots/theme-light.webp" width="1028" height="662" loading="lazy" alt="经典布局，顶部横排导航和浅色设置页"></a>
+        <a href="../assets/shots/theme-indra.webp"><img src="../assets/shots/theme-indra.webp" width="1028" height="663" loading="lazy" alt="DPCL Indra 布局，左侧竖排导航和深色启动页"></a>
+        <figcaption>想用深色又不想换导航位置，可以保留 DPCL 布局，只切深色模式。</figcaption>
+      </figure>
+      <p>想把背景图、音乐和主页一起带到另一台电脑，可以导出 <code>.dclart</code> 个性化包。它不备份游戏和存档。</p>
+      <p>只是不想被群公告打断，弹窗选「免打扰」就够了。「无弹窗（谨慎）」还会拦截部分报错、帮助等通知，左下角会有提示。需要你做选择的确认框仍会出现。</p>
+    </section>
+    <section id="online">
+      <h2>机器人与群消息</h2>
+      <p>如果只想在启动页看自己常玩的服务器，点服务器列表右侧的 ＋，先填地址（例如 <code>play.example.com:25565</code>），再填显示名。名字可以留空。常规模式下找不到这张卡片，到「设置 → 个性化 → 常规模式」勾上「显示服务器列表」。</p>
+      <p>想看群里的服务器和公告，打开「设置 → 机器人 → 服务器设置」，选一个你信任的预设，或在「自定义」里填服主提供的地址和令牌，点「保存配置」。点「测试连接」，再确认选对了 QQ 群。如果首页仍然只显示本地服务器，看看「设置 → 个性化」有没有勾选「启用常规模式」。</p>
+      <h3 id="bind">绑定 QQ：给群消息和云同步用</h3>
+      <p>在「设置 → 机器人」点「绑定 QQ」，填自己的 QQ 号。机器人会在群里 @ 你，确认是自己发起的请求后，在 5 分钟内回复 <code>OK</code>。如果没收到消息，先检查群号和机器人是否在线。</p>
+      <h3 id="messages">查看消息</h3>
+      <p>「更多 → 查看消息」会先显示本机缓存，再定期获取新消息。这里只保留最近 300 条，不是完整的 QQ 聊天记录。群公告在旁边的「查看公告」。</p>
+      <p>想选一整段，右键第一条选「多选」，再把鼠标移到最后一条，点「选中至此」，也可以按住 Shift 单击。起点和终点都算在内。选的时候即使来了新消息，也不会把这段范围挤走。按 Esc 退出。</p>
+      <figure>
+        <a href="assets/messages.png"><img src="assets/messages.png" width="1392" height="612" loading="lazy" alt="多选消息示例：第一条标有起点，第三条旁的选中至此显示共 3 条"></a>
+        <figcaption>图里是示例对话。现在只勾了第一条，点右下方的「选中至此」后，三条都会选中。</figcaption>
+      </figure>
+      <p>点「AI 总结」可以指定最近多少条，自己挑过消息就用「发送给 AI」。启动器会把文字整理成 <code>dialogue.txt</code> 交给 DeepSeek CE，图片等内容用文字占位。发送前看一眼有没有别人的隐私。单张图片还可以右键另存、设为背景或单独发给 AI。</p>
+      <h3 id="dst-mode">QQ 登录：用来进游戏</h3>
+      <p>绑定过机器人，不等于已经登录游戏。服主说支持 DST-Mode 时，才需要走下面这一步。</p>
+      <ol>
+        <li>在启动页选「QQ」，点「登录」。如果还没绑 QQ，先按提示完成上面的绑定。</li>
+        <li>输入游戏名，长度 3–16 位，只用英文字母、数字和下划线。</li>
+        <li>点「复制命令」，把启动器生成的 <code>/dst 绑定 &lt;绑定码&gt; &lt;游戏名&gt;</code> 发给机器人。等启动页显示游戏名，再启动游戏。绑定码过期就重新获取。</li>
+      </ol>
+      <p>登录后可以在 QQ 里发 <code>/dst 皮肤</code>。想给自己的服务器接入，另看 <a href="https://github.com/xiaoqiezi-china/dst-login-mode">DST-Mode 仓库</a>。</p>
+    </section>
+    <section id="sync">
+      <h2>云同步与数据恢复</h2>
+      <p>换电脑时，收藏夹和游戏时长的处理方式不一样。先确认两台电脑选的是同一个服务、绑的是同一个 QQ，并退出常规模式。</p>
+      <h3 id="sync-favorites">收藏夹会合并</h3>
+      <p>在「下载 → 收藏夹」勾选「同步至云」。新电脑本地是空的，也能合并云端已有的收藏和分组。同步的是收藏记录，想在新电脑上玩，仍要把对应的资源装进游戏。</p>
+      <h3 id="sync-time">游戏时长自动上传，恢复要手动点</h3>
+      <p>「设置 → 机器人 → 云端数据」里可以开关「自动同步游戏时长」。在线并绑定 QQ 后，启动器会定期检查，距上次同步超过 10 分钟时尝试上传。常规模式下自动同步暂停。最近一次同步的时间或失败原因可以在「我的 → 统计」查看。</p>
+      <figure>
+        <a href="assets/cloud.png"><img src="assets/cloud.png" width="1392" height="572" loading="lazy" alt="机器人设置里的云端数据卡片，右侧按钮是从云端同步时长数据，下方是检查启动器更新入口"></a>
+        <figcaption>换电脑要取回记录，点右边的「从云端同步时长数据」。左边两个是清空按钮。</figcaption>
+      </figure>
+      <p>比如旧电脑玩了 120 小时，新电脑只有 2 小时。看到「数据保护」时，启动器是在等你决定保留哪份。两台电脑的时长不会自动加成 122 小时。</p>
+      <dl class="actions">
+        <dt>保留云端</dt><dd>点「从云端同步时长数据」，用云端各版本的累计时长覆盖本地。云端没有数据就不改本地。每日明细只能保留本机能确认的部分。</dd>
+        <dt>保留本地</dt><dd>确认本地记录才是对的，再去「我的 → 统计」点右上角的上传图标。这次会强制用本地数据覆盖云端。</dd>
+      </dl>
+      <p class="caution"><strong>清空不是关闭同步。</strong>清空游戏时长或收藏夹会删除本地对应数据。在线、账号已绑定且对应同步开启时，还可能一并清空云端。确认框会写明本次影响的范围。只想停止上传，关开关就好。</p>
+      <p>手动备份可以从「设置 → 机器人 → 本地数据 → 打开 AppData」找到 <code>%APPDATA%\PCL</code>。请另行备份游戏目录里的存档，时长同步不会帮你备份世界。</p>
+    </section>
+    <section id="faq">
+      <h2>常见问题</h2>
+      <details id="faq-hidden"><summary>教程里有的按钮，我这里怎么找不到？</summary>
+        <p>先按 F12 临时显示被隐藏的功能，再去「设置 → 个性化 → 功能隐藏」核对。需要机器人服务或特定游戏版本的入口，还要满足相应条件。</p>
+      </details>
+      <details id="faq-mod"><summary>搜得到 Mod，为什么右边是「下载」而不是「安装」？</summary>
+        <p>检查搜索框下的「目标」。只选 MC 版本或加载器还不够，得指定装到哪个游戏实例。想装的版本不在列表里，先检查当前游戏文件夹。</p>
+      </details>
+      <details id="faq-search"><summary>换了整合包，怎么突然搜不到原来那个 Mod 了？</summary>
+        <p>切换目标可能带入新的 MC 版本和加载器。先点 × 清掉筛选，试试英文名，再检查来源。只在 CurseForge 搜不到时，去<a href="#login">账号与 API</a>检查有没有填过已失效的 Key。</p>
+      </details>
+      <details id="faq-login"><summary>机器人已经显示「已绑定」，为什么进服还是提示登录失败？</summary>
+        <p>先问服主需要哪种登录方式。群绑定只管机器人功能；支持 DST-Mode 的服还要在启动页完成<a href="#dst-mode">游戏登录</a>。要求正版验证的服请使用拥有游戏的微软账号。</p>
+      </details>
+      <details id="faq-gtnh"><summary>GTNH 能启动，但「我的」里没看到任务进度？</summary>
+        <p>先<a href="#gtnh-tag">检查版本标题的标识</a>，再看本机是否有这个版本的存档。只在服务器上玩，本机未必有任务书数据。如果指定了玩家，也检查玩家名是否正确。</p>
+      </details>
+      <details id="faq-cloud"><summary>误删了一个版本的时长，还能找回来吗？</summary>
+        <p>先别点强制上传。云端还有删除前的记录时，可以<a href="#sync-time">从云端恢复</a>。注意会覆盖各版本的累计时长，不能只挑一条。如果云端也被覆盖了，就要找之前的本地备份。</p>
+      </details>
+      <details id="faq-update"><summary>检查更新失败，或者 GitHub 下载到一半断了怎么办？</summary>
+        <p>先到<a href="https://github.com/xiaoqiezi-china/pcl-for-dst/releases/latest">正式版发布页</a>核对版本。需要手动更新时，等下载完整，关掉启动器，用新 exe 替换旧 exe。保留旁边的 PCL 文件夹和游戏目录，不需要删配置重装。</p>
+      </details>
+      <details id="faq-feedback"><summary>还有问题，去哪里反馈？</summary>
+        <p>启动器群 <strong>1136846754</strong>，服务器群 <strong>902030855</strong>。也可以在 <a href="https://github.com/xiaoqiezi-china/pcl-for-dst/issues">GitHub Issues</a> 里写明启动器版本、游戏版本、操作步骤和报错。截图前请遮住令牌、绑定码和个人信息。</p>
+      </details>
+    </section>
+    <section id="misc">
+      <h2>开发杂谈与鸣谢</h2>
+      <p>DPCL 是围绕 DST Bot 做起来的。原先只是想让大家进服前看一眼服务器还在不在线，后来连在游戏外翻末影箱这种事也能做了。</p>
+      <details>
+        <summary>旧版教程里的一点开发体会</summary>
+        <p>在 DPCL 的制作中，我们无数次遇到智能体自行从头设计已有功能。例如存档管理中的数据包管理。无论模型好坏，智能体在许愿式编程中的工程管理能力非常堪忧。其目的在于完成而不是如何完成。</p>
+        <p>这是个人在此次开发中总结的部分经验，这在之前已经被提出过多次。也感谢以前的开发者提前踩雷，确保了软件在前期就没有造成过度修改。</p>
+        <div class="code">
+          <div class="code-head"><span>旧版笔记 · Agent Prompt</span><button class="copy" type="button" data-copy>复制</button></div>
+          <pre>1. 遇到常规做法报错时，禁止从头编写相关能力或用字节码、汇编等方式手动调整二进制文件，应先与使用者报告
 2. 制作用于下载、配置等常用功能时，应解耦为独立模块，便于后续复用
 3. 编写任意功能前，先回顾是否已有类似功能；如有，解耦并记录在 function.md 中
 4. 注释应简洁干练地说明功能实现，而不是记录开发想法与用户要求
 5. 上传时不应上传 agent 相关文件、测试工具等无关文件
 6. 非必要不进行全量测试</pre>
-          </div>
-
-          <h3 class="sub-head">一些可以分享的</h3>
-          <ul>
-            <li>Curseforge 的搜索真的很烂。</li>
-          </ul>
-
-          <h3 class="sub-head">鸣谢</h3>
-          <table class="doc-table">
-            <thead><tr><th>致谢对象</th><th>贡献</th></tr></thead>
-            <tbody>
-              <tr><td><b>Trop</b></td><td>提供了 Deepseek 的大部分开销；设计了 PCL Indra</td></tr>
-              <tr><td><b>Workbuddy</b></td><td>提供了 Deepseek 剩下的开销</td></tr>
-              <tr><td><b>龙腾猫跃</b></td><td>提供了优秀的框架</td></tr>
-              <tr><td><b>Deepseek</b></td><td>开发者</td></tr>
-              <tr><td><b>GitHub</b></td><td>托管</td></tr>
-              <tr><td><b>EasyTier</b></td><td>联机</td></tr>
-              <tr><td><b>公益节点</b></td><td>伟大</td></tr>
-              <tr><td><b>下载源</b></td><td>无需多言</td></tr>
-            </tbody>
-          </table>
-
-          <div class="note">
-            <div class="note-inner">
-              <p class="note-title">声明</p>
-              <p>以上仅代表个人看法，理智评论。开发者不会 VB，也不是重度 AI 工具使用者。DPCL 的开发中完全使用 Deepseek + DSH + ops(bash)，没有使用 MCP 与技能，仅凭已有知识进行理解。如有差错，感谢指正。</p>
-            </div>
-          </div>
         </div>
-      </section>
-
-      <div class="doc-foot">
-        <a class="btn btn-ghost" href="../index.html">← 返回首页</a>
-        <a class="btn btn-primary" href="https://github.com/xiaoqiezi-china/dst-login-mode" target="_blank" rel="noopener">DST-Mode 仓库 →</a>
-      </div>
-    </div>
-  </div>
+        <p>还有一句原话：Curseforge 的搜索真的很烂。</p>
+      </details>
+      <p>感谢龙腾猫跃和 PCL 的贡献者提供启动器框架。Trop 设计了 Indra，也和 Workbuddy 一起承担了 DeepSeek 的使用开销。感谢 DeepSeek、GitHub、EasyTier、CMS 蓝图站，以及提供公益节点和下载源的朋友。</p>
+      <p>项目的使用、修改和分发请看<a href="https://github.com/xiaoqiezi-china/pcl-for-dst/blob/main/LICENCE">许可文件</a>。旧的 <a href="../dpcl113/">1.1.3 更新介绍</a>也还在。</p>
+    </section>
+    <footer class="doc-foot"><span>© 2027 DST · 方块树上方块果，方块树下你和我。</span><a href="#top">回到顶部 ↑</a></footer>
+  </article>
 </main>
-
-<footer class="footer">
-  <div class="wrap">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 8h14M12 8v10M5 12h14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
-        <span>DST</span>
-      </div>
-      <p>方块树上方块果，方块树下你和我。</p>
-    </div>
-    <div class="foot-bottom">
-      <span>© 2026 DST · 开源学习作品</span>
-      <a href="#top">回到顶部</a>
-    </div>
-  </div>
-</footer>
-
 <div class="lightbox" data-lightbox aria-modal="true" role="dialog" aria-label="图片预览" hidden>
-  <button class="lightbox-close" type="button" data-lightbox-close aria-label="关闭"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="关闭">×</button>
   <img data-lightbox-img alt="">
 </div>
-
-<script src="../js/main.js" defer></script>
+<script src="guide.js" defer></script>
 <script src="../js/doc.js" defer></script>
 </body>
 </html>
