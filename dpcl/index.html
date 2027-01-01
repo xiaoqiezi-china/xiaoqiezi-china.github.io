@@ -72,279 +72,261 @@
     <header class="doc-hero">
       <div class="eyebrow">正式版 1.3.3 <span>·</span> <time datetime="2027-01-01">2027 年 1 月 1 日更新</time></div>
       <h1>DPCL 使用教程</h1>
-      <p class="sub">第一次用，从<a href="#prepare">安装游戏</a>开始。已经在用的，可以直接看新版下载页。以前要点进详情才能装的 Mod，现在点列表右边的按钮就行。</p>
+      <p class="sub"><a href="#prepare">安装游戏</a> · <a href="#updates">检查更新</a> · <a href="#faq">常见问题</a></p>
       <nav class="shortcuts" aria-label="常用操作">
         <a href="#download">装 Mod</a><a href="#gtnh">导入 GTNH</a><a href="#inventory">改物品栏</a><a href="#multiplayer">和朋友联机</a><a href="#sync">找回时长</a>
       </nav>
     </header>
     <section id="intro">
       <h2>关于 DPCL</h2>
-      <p>DPCL 全名 DST Plain Craft Launcher，最早是给公益服做的定制启动器，用来看服务器列表、下游戏。后来陆续加了存档编辑、收藏夹、衣柜和一些玩整合包时用得上的小工具。</p>
-      <p>它是 <a href="https://github.com/Meloong-Git/PCL">PCL</a> 的第三方修改版。DPCL 1.3.3 合入了 PCL 2.100.0.0 的更新，两边的版本号各算各的。用 DPCL 下载游戏和安装整合包，不要求之前登录过正版账号。进服务器要用哪种账号，仍然看服务器的要求。</p>
+      <p>DST Plain Craft Launcher，简称 DPCL，是 <a href="https://github.com/Meloong-Git/PCL">PCL</a> 的第三方修改版。最早是给公益服做的，方便群友查看服务器列表和下载游戏。</p>
+      <p>1.3.3 合入了 PCL 2.100.0.0 的新版下载页。DPCL 下载游戏、安装整合包不要求事先登录正版账号。服务器的登录要求由服主决定。</p>
     </section>
     <section id="prepare">
       <h2>安装、登录与更新</h2>
-      <p>在 <a href="https://github.com/xiaoqiezi-china/pcl-for-dst/releases/latest">GitHub 正式版</a>的 Assets 里下载 <code>DST.Plain.Craft.Launcher.exe</code>。下面两个 Source code 是源码，不用下。把 exe 放到一个方便找、能写入文件的目录再运行。Windows 需要 .NET Framework 4.8。</p>
-      <h3 id="first-game">电脑里已经有游戏了？</h3>
-      <p>点「版本选择 → 添加已有文件夹」。选能看到 <code>versions</code> 的那一级，通常叫 <code>.minecraft</code>。如果点进去已经是一串版本名，就退回上一级。</p>
-      <p>还没有游戏的话，去「下载 → 原版游戏」选 MC 版本。准备玩整合包的，直接去「下载 → 整合包」安装，不必再单独装一遍原版。手头已有整合包压缩文件，点右上角的「导入压缩包」，不用先解压。</p>
+      <p>在 <a href="https://github.com/xiaoqiezi-china/pcl-for-dst/releases/latest">GitHub 最新正式版</a>的 Assets 下下载 <code>DST.Plain.Craft.Launcher.exe</code>，放在有写入权限的文件夹里运行。需要 Windows 和 .NET Framework 4.8。</p>
+      <h3 id="first-game">添加游戏</h3>
+      <ul>
+        <li>已有游戏：在「版本选择 → 添加已有文件夹」里选 <code>.minecraft</code>，也就是包含 <code>versions</code> 的那一级。</li>
+        <li>安装原版：在「下载 → 原版游戏」选择 MC 版本。</li>
+        <li>安装整合包：在「下载 → 整合包」里搜索，或点「导入压缩包」选择本地文件。不必先装原版，也不用解压。</li>
+      </ul>
       <h3 id="login">账号与 API</h3>
-      <p>在启动页选登录方式，选好游戏版本后点「启动游戏」。用微软账号的选「正版」，使用 DST-Mode 的服务器看<a href="#dst-mode">QQ 登录</a>。只想玩本地存档，不需要先去绑定机器人。</p>
-      <p>「设置 → 其他 → 账号与 API」里的微软 ClientId 和 CurseForge Key 可以先留空。1.3.3 正式版有内置默认值。你手填的值优先，其次是机器人预设同步的值，最后才用内置值。这里不填微软账号密码。</p>
-      <h3 id="updates">怎么更新启动器</h3>
-      <p>手动检查在「设置 → 机器人 → 启动器更新」，不需要绑定 QQ。更新来源是 GitHub。想接收预览版，在「设置 → 其他 → 启动器」里把「仅正式版」改成「尝鲜预览版」。改回来只会影响以后的检查，不会把当前版本降回去。</p>
+      <p>用微软账号时，在启动页选「正版」。服主要求使用 DST-Mode 的，见 <a href="#dst-mode">QQ 登录</a>。玩单人存档不用绑定 QQ。</p>
+      <p>「设置 → 其他 → 账号与 API」通常留空即可。微软 ClientId 和 CurseForge Key 优先使用手填值，其次是机器人预设同步的值，最后才用正式版内置的默认值。ClientId 是应用 ID，不是微软账号或密码。</p>
+      <h3 id="updates">启动器更新</h3>
+      <p>默认只接收 GitHub 正式版。要用预览版，在「设置 → 其他 → 启动器 → 启动器更新」选择「尝鲜预览版」。切回「仅正式版」不会降级当前版本。</p>
+      <p>手动检查更新在「设置 → 机器人」最下方，不需要绑定 QQ。</p>
     </section>
     <section id="download">
       <h2>社区资源下载</h2>
-      <p>假设你有两个 1.21.1 的整合包，只想给其中一个装小地图。先看搜索框下的<strong>目标</strong>是不是那个整合包。旁边的「1.21.1」「Fabric」只管筛选，改了它们并不会换安装目录。</p>
+      <p>搜索框下的「目标」指定安装到哪个版本。旁边的 MC 版本、加载器和标签只用于筛选，不会改变安装目录。</p>
       <figure>
         <a href="assets/mods.png"><img src="assets/mods.png" width="1520" height="882" alt="Mod 列表示例，顶部目标是生存 1.21.1，四条结果右侧分别为安装、更新、已安装和已禁用"></a>
-        <figcaption>点名字看详情，点星星收藏，点最右边的按钮操作文件。图中项目名和数量是示例。</figcaption>
+        <figcaption>示例：点名称看详情，点星星收藏。右侧按钮对应目标版本里的安装状态。</figcaption>
       </figure>
-      <p>输入名字，停一下就会搜索，也可以按回车。MC 版本、加载器和标签都能多选。同一栏选 Forge 和 Fabric，支持其中一种就会列出来。想去掉某一栏的限制，点旁边的 ×。</p>
-      <dl class="actions">
-        <dt>安装</dt><dd>有合适的文件时会直接安装。需要你选版本或确认前置时，先看一眼清单再确认。</dd>
-        <dt>更新</dt><dd>有新版本可用。点开后可以核对准备换成的文件，不必为了更新先删旧版。</dd>
-        <dt>已安装</dt><dd>点它打开「更改版本」。可以换回旧版，也可以点底部的「卸载」。确认后只把对应的 Mod 文件移到回收站，配置和其他 Mod 都保留。卸载前置前先看看还有谁要用它。</dd>
-        <dt>已禁用</dt><dd>点它可以重新启用，不用再下一份。</dd>
-      </dl>
-      <p>没有选目标时，右边显示「下载」，由你选保存位置。数据包也要另存，记得放进要玩的那个存档的 <code>datapacks</code> 文件夹。</p>
+      <p>输入名称或改动筛选条件后会自动搜索。同一栏可以多选，例如同时勾选 Forge 和 Fabric，支持任意一种的 Mod 都会列出来。</p>
+      <p>安装 Mod 时会检查版本和前置。点「已禁用」可重新启用，点「已安装」或「更新」可打开「更改版本」窗口。</p>
+      <p><strong>卸载 Mod：</strong>在「更改版本」窗口底部点「卸载」。确认后，DPCL 只将该 Mod 文件移到回收站，保留配置和其他 Mod。如果它是其他 Mod 的必需前置，卸载后游戏可能无法启动。</p>
+      <p>只想下载文件，清除安装目标即可。数据包需要另存到对应存档的 <code>datapacks</code> 文件夹。</p>
       <h3 id="blueprint">机械动力蓝图</h3>
-      <p>「下载 → 蓝图」用的是 <a href="https://www.creativemechanicserver.com/tree/">CMS 蓝图站</a>。可以搜作者、名称，也可以直接挑「刷铁机」「树场」之类的分类。分类和排序一次各选一项。</p>
+      <p>「下载 → 蓝图」的内容来自 <a href="https://www.creativemechanicserver.com/tree/">CMS 蓝图站</a>。支持按名称、作者搜索，也可以按机器用途筛选。分类和排序是单选。</p>
       <figure>
         <a href="assets/blueprint.png"><img src="assets/blueprint.png" width="1520" height="746" loading="lazy" alt="蓝图列表示例，目标为 Create 1.20.1，筛选 Forge 和刷铁机"></a>
-        <figcaption>示例：给 Create 1.20.1 找一台刷铁机。右上角的箭头可以打开原站。</figcaption>
+        <figcaption>刷铁机分类示例。右上角的箭头通往原站。</figcaption>
       </figure>
-      <p>选好目标后点「安装」，蓝图会放进这个版本实际使用的 <code>schematics</code> 文件夹。一个帖子附了好几个文件时，先选要装的那个。想自己挑保存位置，可以点进详情，再点文件名。</p>
-      <p>点封面看大图。附件旁有眼睛图标时，可以打开网页预览。能下载不代表能原样搭出来，特别是用了附属模组的机器，先看看作者写的说明和兼容版本。</p>
+      <p>点「安装」会把蓝图放进目标版本的 <code>schematics</code> 文件夹。帖子有多个附件时可以选文件。需要另存为，进详情点文件名；旁边的眼睛图标是网页预览。</p>
+      <p>蓝图不会连同附属模组一起安装。缺了方块，先对照作者列出的机械动力版本和前置。</p>
     </section>
     <section id="offline">
       <h2>版本管理</h2>
-      <p>先在启动页选中要改的版本，再点「版本设置」。同一台电脑装了好几个整合包的话，养成先看一眼「概览」顶部版本名的习惯，会少找很多次文件。</p>
+      <p>开了版本隔离后，可以从「版本设置 → 概览 → 快捷方式」直接打开当前版本的存档、Mod 和截图文件夹。</p>
       <ul>
-        <li><strong>Mod 管理：</strong>查文件、启用、禁用和检查更新。排查崩溃时可以先禁用最近加的 Mod，不用上来就删。</li>
-        <li><strong>资源包管理：</strong>右键点资源包进详情。「材质」里左键点贴图看原图；「语言」里可以按语言代码或命名空间查找、导出文件。想看有没有简体中文，搜 <code>zh_cn</code>。</li>
-        <li><strong>光影包管理：</strong>查看已装的光影包，修改能识别的设置项。实际画面还是得进游戏看。</li>
-        <li><strong>截图管理：</strong>找这个版本拍的截图。找不到时先确认当时进的是哪个版本。</li>
+        <li><strong>Mod 管理：</strong>排查崩溃时，先禁用最近添加的 Mod，排除后可以直接启用。</li>
+        <li><strong>资源包管理：</strong>右键资源包进入详情。左键点贴图看原图；在「语言」里搜 <code>zh_cn</code>，可以查看、导出包内的简体中文翻译。</li>
+        <li><strong>光影包管理：</strong>可以在游戏外修改能识别的光影设置，暂不支持渲染预览。</li>
       </ul>
       <h3 id="pack-version">换整合包版本</h3>
-      <p>点「整合包版本 → 检查更新」。从启动器安装、能识别来源的包，会列出可用的版本。找不到来源时，用「选择更新包」指定下载好的整合包文件。</p>
-      <p class="caution"><strong>换版本前先备份。</strong>退出游戏，把存档和自己改过的配置另存一份。整合包更新可能换掉 Mod 和配置，老存档能不能在新版本里正常打开，启动器没法替你判断。</p>
+      <p>「整合包版本 → 检查更新」会列出可用版本。无法识别来源时，点「选择更新包」指定本地压缩包。</p>
+      <p class="caution"><strong>切换前请退出游戏，备份存档和改过的配置。</strong>DPCL 会替换 Mod 和配置，不会替换或自动备份存档。新版本不一定兼容旧存档。</p>
     </section>
     <section id="world">
       <h2>存档管理</h2>
-      <p>在「版本设置 → 存档管理」里<strong>右键点存档</strong>，就能看到世界设置、数据包、区域文件和玩家数据。只想改一个世界的设置，别去动整个整合包的配置。</p>
+      <p>在「版本设置 → 存档管理」里<strong>右键点存档</strong>进入详情。「世界设置」编辑的是这个存档的 <code>level.dat</code>，数据包、区域文件和玩家数据各有单独的页面。</p>
+      <p class="caution"><strong>编辑前请退出世界，备份整个存档文件夹。</strong>游戏运行时修改存档，退出时游戏可能会覆盖你的修改。</p>
       <figure class="pair">
         <a href="../assets/shots/vset-worlds.webp"><img src="../assets/shots/vset-worlds.webp" width="1028" height="573" loading="lazy" alt="存档管理中的存档列表"></a>
         <a href="../assets/shots/world-detail.webp"><img src="../assets/shots/world-detail.webp" width="1028" height="573" loading="lazy" alt="右键进入存档详情，左侧是各项编辑入口"></a>
-        <figcaption>从存档列表进入世界设置。这里和下面的地图、联机、主题图沿用旧版截图，按钮位置可能略有不同。</figcaption>
+        <figcaption>存档、地图、联机和主题部分沿用旧版截图，布局略有不同。</figcaption>
       </figure>
       <h3 id="inventory">玩家数据、物品栏和末影箱</h3>
-      <p>改之前先退出这个世界，复制一份完整的存档文件夹。游戏开着的时候改，退出游戏时有可能又把数据写回去了。</p>
-      <p>比如人物血量出了问题，进「玩家数据」找到自己的记录，先看生命值。要改背包里的东西，切到「物品栏」；末影箱是另一页。普通编辑能处理的内容，不必去翻原始 NBT。</p>
+      <p>在「玩家数据」里选择玩家，可以修改生命值、经验、物品栏和末影箱，也可以直接编辑原始 NBT。比如碰上生命值变成 <code>NaN</code> 的老毛病，在这里就能把它改回正常数值。</p>
       <figure class="pair">
         <a href="../assets/shots/world-playerdata.webp"><img src="../assets/shots/world-playerdata.webp" width="1028" height="573" loading="lazy" alt="存档里的玩家记录及 UUID"></a>
         <a href="../assets/shots/player-nbt.webp"><img src="../assets/shots/player-nbt.webp" width="1028" height="573" loading="lazy" alt="玩家属性、物品栏、末影箱与原始 NBT 标签"></a>
-        <figcaption>换过账号或登录方式的，先核对玩家记录。名字一样，UUID 不一定一样。</figcaption>
+        <figcaption>换过登录方式的玩家请核对 UUID，同名的两条记录可能对应不同的背包。</figcaption>
       </figure>
-      <p>1.3.3 也能读 GTNH 这类老版本存档的玩家数据。玩的是服务器的话，背包和末影箱通常保存在服务端，改自己电脑上的单人存档不会影响服务器。</p>
+      <p>支持读取 GTNH 存档的物品栏和末影箱。多人游戏的玩家数据保存在服务器上，编辑本地存档对服务器无效。</p>
       <h3 id="map">地图预览</h3>
-      <p>在地图管理里选维度，填中心坐标和范围。第一次建议只画家附近的一小块，确认位置对了再扩大。滚轮缩放，按住左键拖动，右键框选要补渲染的区域。鼠标移到地图上能看坐标和方块信息。</p>
+      <p>「地图管理」可以直接读取存档里的区块，画出指定维度的俯视图。先填中心坐标，选个小范围试试。范围选得太大，进游戏飞一圈说不定还快些。</p>
       <figure>
         <a href="../assets/shots/world-map.webp"><img src="../assets/shots/world-map.webp" width="1028" height="573" loading="lazy" alt="世界地图俯视图，右上角显示鼠标所在方块的信息"></a>
-        <figcaption>预览读的是存档里已经生成的区块。没有探索过的地方，放大范围也不会自动生成地形。</figcaption>
+        <figcaption>滚轮缩放，左键拖动，右键框选补渲染。补渲染只读取已有区块，不会生成新地形。</figcaption>
       </figure>
     </section>
     <section id="favorites">
       <h2>收藏夹</h2>
-      <p>每次开新档都要装同样几个辅助 Mod？在下载页点星星，把它们收进「下载 → 收藏夹」。选好 Mod 分类，点「创建分组」，再把选中的几项「移动到」这个组。比如把小地图、合成表查询和背包整理放在「生存常用」里。</p>
+      <p>常用的辅助 Mod 可以在下载页点星星收藏。以后换整合包，直接从「版本设置 → 收藏夹」里批量安装。</p>
       <figure>
         <a href="assets/favorites.png"><img src="assets/favorites.png" width="1484" height="462" loading="lazy" alt="收藏夹搜索、分享、导入、全选、安装到版本和创建分组按钮，下方为七个资源分类"></a>
-        <figcaption>分组建在当前分类下。想找收藏过的蓝图，先点最右边的「蓝图」。</figcaption>
+        <figcaption>收藏夹里左键勾选，右键看详情。分组建在当前分类下，选中资源后用「移动到」归组。</figcaption>
       </figure>
-      <p><strong>自己装：</strong>在启动页选好目标版本，回来左键勾选要装的几项，点「安装到版本」。这里右键才是看详情。装 Mod 时要等一会儿，启动器会检查版本、加载器和前置。看完清单再确认。也可以从「版本设置 → 收藏夹」进来。</p>
-      <p><strong>发给朋友：</strong>选中几项再点「分享收藏」。一项都没选就点，会分享当前分类里所有可分享的项目。对方点「导入分享码」粘贴即可。分享码只记录资源平台和项目 ID，不包含你电脑上的文件，也不锁定具体版本。</p>
-      <p>蓝图能收藏、安装，但 1.3.3 的分享码不包含蓝图。要发给朋友，进蓝图详情点「转到 CMS 蓝图站」，把帖子链接发过去。自己换电脑则可以用<a href="#sync">云同步</a>。</p>
+      <p>从「下载 → 收藏夹」点「安装到版本」，装到的是启动页当前选中的版本。安装 Mod 前会先检查加载器、版本和前置。</p>
+      <p>「分享收藏」会把选中项目的平台和 ID 编成分享码，不上传文件，也不指定版本。没勾选时会分享当前分类下所有可分享的项目。对方在「导入分享码」里粘贴即可。</p>
+      <p>蓝图暂不支持分享码，直接发蓝图站的帖子链接就行。</p>
     </section>
     <section id="my">
       <h2>我的、统计与衣柜</h2>
-      <p>从「设置 → 我的」进去，左边可以切换「账号」「统计」「衣柜」。从启动页头像也能进统计页。</p>
-      <p>「统计」里有总游戏时长和各版本的记录。右上角是云同步状态。换了电脑发现时长少了一截，先看看这里，别急着点上传。</p>
+      <p>在「设置 → 我的 → 统计」查看各版本的游戏时长。点启动页头像也能直接进统计页。</p>
       <figure>
         <a href="assets/statistics.png"><img src="assets/statistics.png" width="1392" height="316" loading="lazy" alt="统计页总游戏时长卡片的右上角显示数据保护，点击查看详情"></a>
-        <figcaption>示例：云端时长比本机多，自动上传暂时停了。<a href="#sync">如何决定保留哪一份？</a></figcaption>
+        <figcaption>右上角显示「数据保护」时，自动上传已暂停。<a href="#sync-time">查看时长恢复方法</a></figcaption>
       </figure>
-      <p>在「衣柜」里点「导入皮肤」选一张本地图片，或者点「从正版导入」输入玩家名。预览时按住鼠标拖动可以转身，滚轮可以缩放。导入只是存进衣柜，要换到自己的正版账号上，先在启动页登录，再点「应用到正版账号」。</p>
+      <p>「衣柜」支持导入本地皮肤，也可以按正版玩家名导入。拖动旋转预览，滚轮缩放。导入不影响当前皮肤，登录后点「应用到正版账号」才会更换。</p>
     </section>
     <section id="gtnh">
       <h2>GTNH</h2>
-      <p>装 GT New Horizons 可以直接导入官方的客户端整合包。比如 <code>GT_New_Horizons_2.9.3_Java_17-26.zip</code>，去「下载 → 整合包 → 导入压缩包」选这个 zip 就行。DPCL 会识别包里的启动组件，官方的 MMC / Prism 格式也不用手动转成 CurseForge 包。</p>
-      <h3 id="gtnh-tag">之前装好的版本，怎么让它进统计？</h3>
-      <p>选好版本，进「版本设置 → 概览」。在最上面这张卡片的<strong>版本名</strong>上点右键，选「添加 GTNH 标识」。如果菜单显示「移除 GTNH 标识」，说明已经标过了。</p>
+      <p>在「下载 → 整合包 → 导入压缩包」选择 GT New Horizons 官方客户端包。像 <code>GT_New_Horizons_2.9.3_Java_17-26.zip</code> 这样的 MMC / Prism 包也能直接导入，不用转成 CurseForge 格式。</p>
+      <h3 id="gtnh-tag">把已有版本加入 GTNH 统计</h3>
+      <p>在「版本设置 → 概览」里右键点击<strong>版本名</strong>，选「添加 GTNH 标识」。要取消统计，在同一处选「移除 GTNH 标识」。</p>
       <figure>
         <a href="assets/gtnh.png" class="marked"><img src="assets/gtnh.png" width="1392" height="196" loading="lazy" alt="概览顶部卡片，右键点左侧的 GT New Horizons 2.9.3 版本标题"></a>
-        <figcaption>右键点框里的标题。右边的时长和下面的「个性化」都不是这个入口。</figcaption>
       </figure>
-      <p>这个操作会改版本 JSON 里的 <code>dpclGtnhProfile</code>。给别的整合包打上标识，启动器也会尝试读它的任务书，但不会把它变成 GTNH。标错了，在原处移除就好。</p>
+      <p>标识会写入版本 JSON 的 <code>dpclGtnhProfile</code> 字段，决定该版本的游戏时长是否计入 GTNH 总时长，以及是否扫描它的任务书。改整合包名称没用。</p>
       <figure>
         <a href="assets/gtnh-stats.png"><img src="assets/gtnh-stats.png" width="1392" height="428" loading="lazy" alt="我的 GTNH 页示例：总时长、启动次数、最近一次和第一次启动时间"></a>
-        <figcaption>「我的 → GTNH」单独汇总时长，往下还有最高任务进度。图中时长和启动次数为示例。</figcaption>
+        <figcaption>「我的 → GTNH」统计示例。下方的任务进度按版本、存档、玩家分组。</figcaption>
       </figure>
-      <p>看任务书时按版本、存档、玩家逐层展开。只会扫描带标识的版本，读不出任务进度的存档可能不会列出来。看到「没有存档」，先去「存档管理」确认文件还在不在。移除标识会停止对这个版本的 GTNH 统计，已经激活的 GTNH 标签仍可能保留。</p>
+      <p>无法解析任务书的存档会被跳过。这里的「没有存档」只表示没读到可统计的存档，不代表文件已删除。移除标识后，已经激活的 GTNH 标签仍可能保留。</p>
     </section>
     <section id="multiplayer">
       <h2>联机</h2>
-      <p>两边先装好相同的游戏版本。玩整合包的话，也核对一下包的版本号。第一次用联机功能要下载 EasyTier。</p>
+      <p>双方先核对 MC 和整合包版本。首次联机会下载 EasyTier。</p>
+      <p class="caution">EasyTier 需要管理员权限才能创建虚拟网卡、添加防火墙规则。点击联机页的权限提示会以管理员身份重启 DPCL，建议在启动游戏前完成。<strong>无需关闭防火墙。</strong></p>
       <ol>
-        <li><strong>房主</strong>进单人世界，按 Esc，选择「对局域网开放」。记下游戏在聊天栏里显示的端口号。</li>
-        <li>回 DPCL 的「联机」页，点「创建房间」，填刚才那个端口。建好后把邀请码发给朋友。</li>
-        <li><strong>朋友</strong>点「加入房间」，粘贴邀请码。显示已加入后，到游戏的「多人游戏」列表最下方找房间。使用离线登录时不要手动输入 IP。</li>
+        <li>房主进入单人世界，按 Esc 选择「对局域网开放」，记下聊天栏里的端口号。</li>
+        <li>回到「联机 → 创建房间」，填入端口号，把生成的邀请码发给朋友。</li>
+        <li>朋友在「加入房间」里粘贴邀请码，加入后到「多人游戏」列表底部找房间。离线登录时不要手动输入 IP。</li>
       </ol>
       <figure class="pair">
         <a href="../assets/shots/multiplayer.webp"><img src="../assets/shots/multiplayer.webp" width="1028" height="573" loading="lazy" alt="联机页的创建房间和加入房间入口"></a>
         <a href="../assets/shots/mp-node.webp"><img src="../assets/shots/mp-node.webp" width="1028" height="573" loading="lazy" alt="联机设置里的节点选择和自定义节点地址"></a>
-        <figcaption>邀请码里带了房主选用的节点。遇到陌生节点的确认提示，先跟房主核对地址。</figcaption>
+        <figcaption>邀请码里包含房主使用的节点地址，不必两边各填一次。遇到陌生节点，请先向房主核实。</figcaption>
       </figure>
-      <p class="caution"><strong>不用关闭防火墙。</strong>EasyTier 创建虚拟网卡、添加防火墙规则需要管理员权限。看到权限不足的标签，可以点它授权，启动器会重新启动。建议开游戏前就处理好。仍然连不上时，检查系统是否允许 EasyTier 和游戏联网，再确认房主有没有重新开放世界、换了端口。</p>
+      <p>重新开放世界后端口可能会变。上次能进、这次连不上的，先核对端口，再检查防火墙是否允许 EasyTier 和游戏联网。</p>
     </section>
     <section id="toolbox">
       <h2>百宝箱</h2>
-      <p>入口在「更多 → 百宝箱」。音乐播放器、下载器、内存优化、汉化工具和游戏悬浮窗都在这里。需要外部程序的工具，第一次点开会提示安装。</p>
+      <p>入口在「更多 → 百宝箱」。</p>
       <h3 id="overlay">游戏悬浮窗</h3>
       <div class="beside">
         <figure>
           <a href="assets/follow.png"><img src="assets/follow.png" width="692" height="412" loading="lazy" alt="游戏悬浮窗开关、当游戏启动时、跟随游戏，以及右上角设置和右下角帮助按钮"></a>
         </figure>
         <div>
-          <p>打开开关后桌面上没东西？看看第一个下拉框。默认选的是「当游戏启动时」，想在桌面上先调好位置，改成「始终显示」。</p>
-          <p>第二个下拉框管位置。「自由移动」可以拖到桌面上任意地方；「跟随游戏」会跟着游戏窗口走，拖动时改的是相对位置，也支持多开。</p>
+          <p>默认在游戏启动后显示，位置跟随游戏窗口，支持多开。拖动悬浮窗可以调整它和游戏窗口的相对位置。</p>
+          <p>要在桌面上单独用，选「始终显示」和「自由移动」。</p>
         </div>
       </div>
-      <p>点右上角的齿轮，选要显示的内容。「游戏时长」跟着游戏计时；「纯计时器」自己走，<strong>单击计时标签就会清零并重新开始</strong>。要拿它计时的话，挪位置时注意别点到。</p>
+      <p>点齿轮设置显示内容。「游戏时长」记录本次游戏运行时间；「纯计时器」独立计时，<strong>单击计时标签会清零并立即重新计时</strong>，不影响游戏时长统计。</p>
       <figure>
         <a href="assets/overlay.png"><img src="assets/overlay.png" width="1392" height="926" loading="lazy" alt="纯计时器的毫秒格式和系统监控里的 CPU、GPU、物理内存、网络 IO 四个开关"></a>
-        <figcaption>监控看的是整台电脑的占用，不单是 Minecraft。网络 IO 里 ↑ 是上传，↓ 是下载。</figcaption>
+        <figcaption>系统监控统计整台电脑的占用。网络 IO：↑ 上传，↓ 下载。</figcaption>
       </figure>
-      <p>滚轮可以调整体大小。如果字的大小合适，只是底色太宽，到悬浮窗设置的「个性化」里调横向缩放。上下留白用纵向缩放调。</p>
+      <p>滚轮缩放整个悬浮窗。只改背景宽高，用「个性化」里的横向、纵向缩放。</p>
       <h3 id="task">创建下载任务</h3>
-      <p>给下载器的是文件直链。比如要下 GitHub 上的程序，复制 Assets 里那个 exe 的链接，别把整个发布页的网址贴进来。网页也可能显示「可连接」，但下回来的是网页。</p>
+      <p>下载链接要填文件直链。以 GitHub 为例，复制 Assets 下的文件链接。发布页也能显示「可连接」，只不过下回来的是网页。</p>
       <figure>
         <a href="assets/task.png"><img src="assets/task.png" width="1284" height="848" loading="lazy" alt="创建下载任务面板，依次填写下载链接、保存目录和文件名，下方可展开高级设置"></a>
-        <figcaption>核对文件保存位置和文件名，再点「创建任务」。高级设置里可以单独填请求头、限速（KB/s）和线程数。</figcaption>
+        <figcaption>高级设置只对本次任务生效。限速（KB/s）和线程数留空时沿用全局设置。</figcaption>
       </figure>
-      <p>限速和线程数留空就跟随全局设置。请求头一行一个，格式是 <code>名称: 值</code>。不清楚网站需不需要就先留空，别把带登录信息的请求头贴进群里。</p>
+      <p>请求头按 <code>名称: 值</code> 填写，每行一条。不要公开含有 Cookie 或访问令牌的请求头。</p>
       <h3 id="music">音乐播放器和内存优化</h3>
-      <p>本地音乐放在 <code>PCL\Musics</code>，也可以在播放器设置里搜索网易云歌曲。歌单里有些歌播不出来，可以点「检测」看看哪些还能拿到播放地址。按住歌曲拖动就能调整顺序。</p>
-      <p>「优化内存」会尝试回收进程占用的物理内存，不会改变 Java 的内存上限。下面列出的高占用程序可以手动结束，记得先保存文件，尤其别把正在跑的游戏关了。</p>
+      <p>本地音乐放在 <code>PCL\Musics</code>。网易云歌曲在播放器设置里搜索添加，点「检测」可以检查哪些歌还能播放。</p>
+      <p>「优化内存」会尝试回收进程占用的物理内存，不会增加 Java 的可用内存上限。手动结束程序前请保存文件。</p>
     </section>
     <section id="hanhua">
       <h2>汉化工具</h2>
-      <p>这是单独的 <a href="https://github.com/xiaoqiezi-china/DST-i18nPlatform">DST MC I18n Tool</a>。第一次在「更多 → 百宝箱 → 汉化工具」里下载。之后想汉化哪个包，就选中那个版本，从「版本设置 → 概览 → 快捷方式」点「创建汉化」，工作目录会自动带过去。</p>
-      <p>扫描后先看它找到了哪些 Mod、KubeJS 脚本和 FTB Quests 任务。选一小部分试译，检查物品名、占位符和换行，再决定要不要整包翻译。使用在线翻译服务时，选中的文本会交给对应服务处理。</p>
+      <p><a href="https://github.com/xiaoqiezi-china/DST-i18nPlatform">DST MC I18n Tool</a> 是独立程序，首次使用在「更多 → 百宝箱 → 汉化工具」下载。安装后从「版本设置 → 概览 → 快捷方式」点「创建汉化」，不用再填整合包目录。</p>
+      <p>支持扫描 Mod、KubeJS 和 FTB Quests 的本地化文本。在线翻译会把选中的文本发给相应服务。导出前建议核对物品名、占位符和换行。</p>
       <figure class="pair">
         <a href="../assets/shots/hanhua-scan.webp"><img src="../assets/shots/hanhua-scan.webp" width="1400" height="950" loading="lazy" alt="汉化工具扫描到的 Mod 和任务列表"></a>
         <a href="../assets/shots/hanhua-translate.webp"><img src="../assets/shots/hanhua-translate.webp" width="1400" height="950" loading="lazy" alt="汉化工作台中对照原文审校中文翻译"></a>
-        <figcaption>汉化工具的扫描和审校界面。导出资源包后，记得进游戏启用。</figcaption>
+        <figcaption>如果导出的是资源包，还需要进游戏启用。</figcaption>
       </figure>
     </section>
     <section id="ui">
       <h2>界面与主题</h2>
-      <p>「设置 → 个性化 → 外观」有两种布局。选「DPCL」是熟悉的顶部导航，能调深浅、主题色和高对比度。选「DPCL Indra」是左侧导航，有自己的一套深色配色，不跟着原版的主题色切换。</p>
+      <p>在「设置 → 个性化 → 外观」切换布局。DPCL 使用顶部导航，支持深色模式、自定义主题色和高对比度。DPCL Indra 使用左侧导航，配色独立。</p>
       <figure class="pair">
         <a href="../assets/shots/theme-light.webp"><img src="../assets/shots/theme-light.webp" width="1028" height="662" loading="lazy" alt="经典布局，顶部横排导航和浅色设置页"></a>
         <a href="../assets/shots/theme-indra.webp"><img src="../assets/shots/theme-indra.webp" width="1028" height="663" loading="lazy" alt="DPCL Indra 布局，左侧竖排导航和深色启动页"></a>
-        <figcaption>想用深色又不想换导航位置，可以保留 DPCL 布局，只切深色模式。</figcaption>
       </figure>
-      <p>想把背景图、音乐和主页一起带到另一台电脑，可以导出 <code>.dclart</code> 个性化包。它不备份游戏和存档。</p>
-      <p>只是不想被群公告打断，弹窗选「免打扰」就够了。「无弹窗（谨慎）」还会拦截部分报错、帮助等通知，左下角会有提示。需要你做选择的确认框仍会出现。</p>
+      <p>导出 <code>.dclart</code> 个性化包可以分享背景图、音乐和主页，不包含游戏和存档。</p>
+      <p>「免打扰」屏蔽群公告弹窗。「无弹窗（谨慎）」还会拦截报错、帮助等通知，改在左下角提示。需要确认或选择的对话框不受影响。</p>
     </section>
     <section id="online">
       <h2>机器人与群消息</h2>
-      <p>如果只想在启动页看自己常玩的服务器，点服务器列表右侧的 ＋，先填地址（例如 <code>play.example.com:25565</code>），再填显示名。名字可以留空。常规模式下找不到这张卡片，到「设置 → 个性化 → 常规模式」勾上「显示服务器列表」。</p>
-      <p>想看群里的服务器和公告，打开「设置 → 机器人 → 服务器设置」，选一个你信任的预设，或在「自定义」里填服主提供的地址和令牌，点「保存配置」。点「测试连接」，再确认选对了 QQ 群。如果首页仍然只显示本地服务器，看看「设置 → 个性化」有没有勾选「启用常规模式」。</p>
-      <h3 id="bind">绑定 QQ：给群消息和云同步用</h3>
-      <p>在「设置 → 机器人」点「绑定 QQ」，填自己的 QQ 号。机器人会在群里 @ 你，确认是自己发起的请求后，在 5 分钟内回复 <code>OK</code>。如果没收到消息，先检查群号和机器人是否在线。</p>
+      <p>自己添加服务器不需要机器人。点启动页服务器列表右侧的 ＋，填地址，例如 <code>play.example.com:25565</code>。常规模式下可在「设置 → 个性化 → 常规模式」勾选「显示服务器列表」。</p>
+      <p>要显示群里的服务器和公告，先退出常规模式，再到「设置 → 机器人 → 服务器设置」选择预设。自定义服务需要填写服主提供的地址和令牌并保存。用「测试连接」检查服务状态，确认群号无误后再绑定。</p>
+      <h3 id="bind">绑定 QQ</h3>
+      <p>查看群消息和使用云同步需要绑定 QQ。在「设置 → 机器人」点「绑定 QQ」并填写 QQ 号。机器人会在群里 @ 你，确认是本人发起的请求后，在 5 分钟内回复 <code>OK</code>。</p>
       <h3 id="messages">查看消息</h3>
-      <p>「更多 → 查看消息」会先显示本机缓存，再定期获取新消息。这里只保留最近 300 条，不是完整的 QQ 聊天记录。群公告在旁边的「查看公告」。</p>
-      <p>想选一整段，右键第一条选「多选」，再把鼠标移到最后一条，点「选中至此」，也可以按住 Shift 单击。起点和终点都算在内。选的时候即使来了新消息，也不会把这段范围挤走。按 Esc 退出。</p>
+      <p>「更多 → 查看消息」最多保留最近 300 条。右键第一条消息选「多选」，在最后一条上点「选中至此」，也可以按住 Shift 单击。按 Esc 退出多选。</p>
       <figure>
         <a href="assets/messages.png"><img src="assets/messages.png" width="1392" height="612" loading="lazy" alt="多选消息示例：第一条标有起点，第三条旁的选中至此显示共 3 条"></a>
-        <figcaption>图里是示例对话。现在只勾了第一条，点右下方的「选中至此」后，三条都会选中。</figcaption>
+        <figcaption>范围包含首尾两条。多选期间收到的新消息会在退出多选后显示。</figcaption>
       </figure>
-      <p>点「AI 总结」可以指定最近多少条，自己挑过消息就用「发送给 AI」。启动器会把文字整理成 <code>dialogue.txt</code> 交给 DeepSeek CE，图片等内容用文字占位。发送前看一眼有没有别人的隐私。单张图片还可以右键另存、设为背景或单独发给 AI。</p>
-      <h3 id="dst-mode">QQ 登录：用来进游戏</h3>
-      <p>绑定过机器人，不等于已经登录游戏。服主说支持 DST-Mode 时，才需要走下面这一步。</p>
+      <p>「AI 总结」按最近的消息条数选取，「发送给 AI」只发送勾选的消息。两者都会把昵称、时间和正文交给 DeepSeek CE，图片用文字占位。发送前请确认内容可以分享。要发送图片本身，右键单独发送。</p>
+      <h3 id="dst-mode">QQ 登录游戏（DST-Mode）</h3>
+      <p>仅适用于支持 DST-Mode 的服务器。绑定 QQ 不会自动登录游戏。</p>
       <ol>
-        <li>在启动页选「QQ」，点「登录」。如果还没绑 QQ，先按提示完成上面的绑定。</li>
-        <li>输入游戏名，长度 3–16 位，只用英文字母、数字和下划线。</li>
-        <li>点「复制命令」，把启动器生成的 <code>/dst 绑定 &lt;绑定码&gt; &lt;游戏名&gt;</code> 发给机器人。等启动页显示游戏名，再启动游戏。绑定码过期就重新获取。</li>
+        <li>在启动页选「QQ → 登录」，按提示完成绑定。</li>
+        <li>输入游戏名，限 3–16 个英文字母、数字或下划线。</li>
+        <li>点「复制命令」，将 <code>/dst 绑定 &lt;绑定码&gt; &lt;游戏名&gt;</code> 发给机器人。启动页显示游戏名后即可启动。</li>
       </ol>
       <p>登录后可以在 QQ 里发 <code>/dst 皮肤</code>。想给自己的服务器接入，另看 <a href="https://github.com/xiaoqiezi-china/dst-login-mode">DST-Mode 仓库</a>。</p>
     </section>
     <section id="sync">
       <h2>云同步与数据恢复</h2>
-      <p>换电脑时，收藏夹和游戏时长的处理方式不一样。先确认两台电脑选的是同一个服务、绑的是同一个 QQ，并退出常规模式。</p>
-      <h3 id="sync-favorites">收藏夹会合并</h3>
-      <p>在「下载 → 收藏夹」勾选「同步至云」。新电脑本地是空的，也能合并云端已有的收藏和分组。同步的是收藏记录，想在新电脑上玩，仍要把对应的资源装进游戏。</p>
-      <h3 id="sync-time">游戏时长自动上传，恢复要手动点</h3>
-      <p>「设置 → 机器人 → 云端数据」里可以开关「自动同步游戏时长」。在线并绑定 QQ 后，启动器会定期检查，距上次同步超过 10 分钟时尝试上传。常规模式下自动同步暂停。最近一次同步的时间或失败原因可以在「我的 → 统计」查看。</p>
+      <p>换电脑后，在新电脑上选择原来的服务，绑定同一个 QQ。常规模式下自动同步暂停。</p>
+      <h3 id="sync-favorites">收藏夹</h3>
+      <p>在「下载 → 收藏夹」勾选「同步至云」。DPCL 会合并本地和云端的收藏及分组，不传输 Mod 等资源文件。</p>
+      <h3 id="sync-time">游戏时长</h3>
+      <p>在「设置 → 机器人 → 云端数据」开启「自动同步游戏时长」后，DPCL 会定期上传本地记录。<strong>时长只自动上传，不自动拉取，两台电脑的记录也不会相加。</strong></p>
       <figure>
         <a href="assets/cloud.png"><img src="assets/cloud.png" width="1392" height="572" loading="lazy" alt="机器人设置里的云端数据卡片，右侧按钮是从云端同步时长数据，下方是检查启动器更新入口"></a>
-        <figcaption>换电脑要取回记录，点右边的「从云端同步时长数据」。左边两个是清空按钮。</figcaption>
       </figure>
-      <p>比如旧电脑玩了 120 小时，新电脑只有 2 小时。看到「数据保护」时，启动器是在等你决定保留哪份。两台电脑的时长不会自动加成 122 小时。</p>
+      <p>自动上传前，DPCL 会比较两边的总时长。如果云端记录更长，且差值超过 60 秒，DPCL 会暂停上传，在「我的 → 统计」显示「数据保护」。</p>
       <dl class="actions">
-        <dt>保留云端</dt><dd>点「从云端同步时长数据」，用云端各版本的累计时长覆盖本地。云端没有数据就不改本地。每日明细只能保留本机能确认的部分。</dd>
-        <dt>保留本地</dt><dd>确认本地记录才是对的，再去「我的 → 统计」点右上角的上传图标。这次会强制用本地数据覆盖云端。</dd>
+        <dt>保留云端</dt><dd>退出游戏后点「从云端同步时长数据」，用云端各版本的累计时长<strong>覆盖本地</strong>。云端没有数据时不修改本地。每日明细只能保留本机可确认的部分。</dd>
+        <dt>保留本地</dt><dd>点「我的 → 统计」右上角的上传图标，强制用本地记录<strong>覆盖云端</strong>，即使本地时长更少。</dd>
       </dl>
-      <p class="caution"><strong>清空不是关闭同步。</strong>清空游戏时长或收藏夹会删除本地对应数据。在线、账号已绑定且对应同步开启时，还可能一并清空云端。确认框会写明本次影响的范围。只想停止上传，关开关就好。</p>
-      <p>手动备份可以从「设置 → 机器人 → 本地数据 → 打开 AppData」找到 <code>%APPDATA%\PCL</code>。请另行备份游戏目录里的存档，时长同步不会帮你备份世界。</p>
+      <p class="caution"><strong>停止同步只需关闭对应开关。</strong>「清空」会删除本地数据。在线、已绑定 QQ 且对应同步已开启时，还会请求清空云端数据。操作前请核对确认框中列出的删除范围。</p>
+      <p>本地记录位于 <code>%APPDATA%\PCL</code>，可从「设置 → 机器人 → 本地数据」打开。游戏存档需另行备份。</p>
     </section>
     <section id="faq">
       <h2>常见问题</h2>
-      <details id="faq-hidden"><summary>教程里有的按钮，我这里怎么找不到？</summary>
-        <p>先按 F12 临时显示被隐藏的功能，再去「设置 → 个性化 → 功能隐藏」核对。需要机器人服务或特定游戏版本的入口，还要满足相应条件。</p>
+      <details id="faq-hidden"><summary>找不到某个页面或按钮</summary>
+        <p>按 F12 临时显示隐藏的功能。要长期显示，在「设置 → 个性化 → 功能隐藏」取消对应的勾选。</p>
       </details>
-      <details id="faq-mod"><summary>搜得到 Mod，为什么右边是「下载」而不是「安装」？</summary>
-        <p>检查搜索框下的「目标」。只选 MC 版本或加载器还不够，得指定装到哪个游戏实例。想装的版本不在列表里，先检查当前游戏文件夹。</p>
+      <details id="faq-mod"><summary>Mod 只能下载，不能安装或更换版本</summary>
+        <p>只显示「下载」时，在搜索框下选择安装目标。若提示「该版本已禁止更新 Mod」，检查「版本设置 → 设置」里的「禁止更新 Mod」。</p>
       </details>
-      <details id="faq-search"><summary>换了整合包，怎么突然搜不到原来那个 Mod 了？</summary>
-        <p>切换目标可能带入新的 MC 版本和加载器。先点 × 清掉筛选，试试英文名，再检查来源。只在 CurseForge 搜不到时，去<a href="#login">账号与 API</a>检查有没有填过已失效的 Key。</p>
+      <details id="faq-search"><summary>换了整合包，搜不到原来的 Mod</summary>
+        <p>切换目标会带入对应的 MC 版本和加载器。点 × 清除筛选，再用英文名搜索。只有 CurseForge 没有结果时，检查<a href="#login">手填的 Key</a> 是否失效。</p>
+        <p>当然，也有可能只是 CurseForge 的搜索真的很烂。</p>
       </details>
-      <details id="faq-login"><summary>机器人已经显示「已绑定」，为什么进服还是提示登录失败？</summary>
-        <p>先问服主需要哪种登录方式。群绑定只管机器人功能；支持 DST-Mode 的服还要在启动页完成<a href="#dst-mode">游戏登录</a>。要求正版验证的服请使用拥有游戏的微软账号。</p>
+      <details id="faq-login"><summary>已绑定 QQ，进服仍提示登录失败</summary>
+        <p>支持 DST-Mode 的服务器还需要在启动页完成<a href="#dst-mode">游戏登录</a>。要求正版验证的服务器请使用拥有游戏的微软账号。</p>
       </details>
-      <details id="faq-gtnh"><summary>GTNH 能启动，但「我的」里没看到任务进度？</summary>
-        <p>先<a href="#gtnh-tag">检查版本标题的标识</a>，再看本机是否有这个版本的存档。只在服务器上玩，本机未必有任务书数据。如果指定了玩家，也检查玩家名是否正确。</p>
+      <details id="faq-gtnh"><summary>GTNH 统计页没有任务进度</summary>
+        <p>核对<a href="#gtnh-tag">版本标识</a>和指定的玩家名。统计页读取本地存档里的 Better Questing 数据，不能直接读取服务器上的任务进度。</p>
       </details>
-      <details id="faq-cloud"><summary>误删了一个版本的时长，还能找回来吗？</summary>
-        <p>先别点强制上传。云端还有删除前的记录时，可以<a href="#sync-time">从云端恢复</a>。注意会覆盖各版本的累计时长，不能只挑一条。如果云端也被覆盖了，就要找之前的本地备份。</p>
+      <details id="faq-cloud"><summary>误删了一个版本的游戏时长</summary>
+        <p>先关闭自动同步，不要强制上传。若云端仍有删除前的记录，可以<a href="#sync-time">从云端恢复</a>。恢复会覆盖所有版本的累计时长，不能单独恢复一条。云端已被覆盖时只能依靠本地备份。</p>
       </details>
-      <details id="faq-update"><summary>检查更新失败，或者 GitHub 下载到一半断了怎么办？</summary>
-        <p>先到<a href="https://github.com/xiaoqiezi-china/pcl-for-dst/releases/latest">正式版发布页</a>核对版本。需要手动更新时，等下载完整，关掉启动器，用新 exe 替换旧 exe。保留旁边的 PCL 文件夹和游戏目录，不需要删配置重装。</p>
+      <details id="faq-update"><summary>自动更新失败，手动更新要替换哪些文件？</summary>
+        <p>从<a href="https://github.com/xiaoqiezi-china/pcl-for-dst/releases/latest">正式版发布页</a>下载完整的 exe。关闭启动器，只替换旧 exe，保留 PCL 文件夹和游戏目录。</p>
       </details>
-      <details id="faq-feedback"><summary>还有问题，去哪里反馈？</summary>
-        <p>启动器群 <strong>1136846754</strong>，服务器群 <strong>902030855</strong>。也可以在 <a href="https://github.com/xiaoqiezi-china/pcl-for-dst/issues">GitHub Issues</a> 里写明启动器版本、游戏版本、操作步骤和报错。截图前请遮住令牌、绑定码和个人信息。</p>
+      <details id="faq-feedback"><summary>反馈问题</summary>
+        <p>启动器群 <strong>1136846754</strong>，服务器群 <strong>902030855</strong>。也可以在 <a href="https://github.com/xiaoqiezi-china/pcl-for-dst/issues">GitHub Issues</a> 提交版本号、复现步骤和报错。截图前请遮住令牌、绑定码和个人信息。</p>
       </details>
     </section>
     <section id="misc">
       <h2>开发杂谈与鸣谢</h2>
-      <p>DPCL 是围绕 DST Bot 做起来的。原先只是想让大家进服前看一眼服务器还在不在线，后来连在游戏外翻末影箱这种事也能做了。</p>
-      <details>
-        <summary>旧版教程里的一点开发体会</summary>
-        <p>在 DPCL 的制作中，我们无数次遇到智能体自行从头设计已有功能。例如存档管理中的数据包管理。无论模型好坏，智能体在许愿式编程中的工程管理能力非常堪忧。其目的在于完成而不是如何完成。</p>
-        <p>这是个人在此次开发中总结的部分经验，这在之前已经被提出过多次。也感谢以前的开发者提前踩雷，确保了软件在前期就没有造成过度修改。</p>
-        <div class="code">
-          <div class="code-head"><span>旧版笔记 · Agent Prompt</span><button class="copy" type="button" data-copy>复制</button></div>
-          <pre>1. 遇到常规做法报错时，禁止从头编写相关能力或用字节码、汇编等方式手动调整二进制文件，应先与使用者报告
-2. 制作用于下载、配置等常用功能时，应解耦为独立模块，便于后续复用
-3. 编写任意功能前，先回顾是否已有类似功能；如有，解耦并记录在 function.md 中
-4. 注释应简洁干练地说明功能实现，而不是记录开发想法与用户要求
-5. 上传时不应上传 agent 相关文件、测试工具等无关文件
-6. 非必要不进行全量测试</pre>
-        </div>
-        <p>还有一句原话：Curseforge 的搜索真的很烂。</p>
-      </details>
+      <p>做 DPCL 时经常碰到一件事：让 AI 加个功能，项目里明明有现成的，它偏要从头再写一遍。存档里的数据包管理就是这么来的。</p>
+      <p>所以后来连「写之前先看看项目里有没有」都得写进提示词。</p>
       <p>感谢龙腾猫跃和 PCL 的贡献者提供启动器框架。Trop 设计了 Indra，也和 Workbuddy 一起承担了 DeepSeek 的使用开销。感谢 DeepSeek、GitHub、EasyTier、CMS 蓝图站，以及提供公益节点和下载源的朋友。</p>
       <p>项目的使用、修改和分发请看<a href="https://github.com/xiaoqiezi-china/pcl-for-dst/blob/main/LICENCE">许可文件</a>。旧的 <a href="../dpcl113/">1.1.3 更新介绍</a>也还在。</p>
     </section>
